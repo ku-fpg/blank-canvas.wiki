@@ -8,6 +8,7 @@ import qualified System.Directory as Dir
 import System.Environment
 import System.IO
 import Data.List
+import Control.Concurrent
 
 examples = ["Trivial.md"]
 
@@ -35,26 +36,38 @@ update fileName = do
        
        txt <- readFile (replaceExtension fileName ".hs")
 --       print txt
-       
-       h <- openFile fileName WriteMode
-       hPutStr h $ unlines $
-               textToKeep ++
-               [code_header] ++
-               [""] ++
-               [ "    " ++ xs | xs <- lines txt ]
-       hClose h              
+        
+       let new = unlines $
+                       textToKeep ++
+                       [code_header] ++
+                       [""] ++
+                       [ "    " ++ xs | xs <- lines txt ]
 
---       h <- openFile fileName ReadMode
+       if unlines (lines new) == unlines txts then putStrLn ("Not updating: " ++ fileName) else do
+               h <- openFile fileName WriteMode
+               hPutStr h $ unlines $
+                       textToKeep ++
+                       [code_header] ++
+                       [""] ++
+                       [ "    " ++ xs | xs <- lines txt ]
+               hClose h              
+               putStrLn ("Updated: " ++ fileName) 
 
-{-
---(replaceExtension fileName ".md")
+       -- Now, run the example
+       putStrLn ("Rebuilding examples for: " ++ fileName)
+       (_,_,_,ghc) <- createProcess (proc "ghc" ["-ignore-dot-ghci","-x","hs"
+                                                ,"-e",":set prog \"Trivial.hs\""
+                                                ,"-e",":main []"
+                                                ,"Trivial.hs"
+                                                ])
+                                                
 
-main2 ("clean":_) = do
-      sequence_ [ do b <- Dir.doesFileExist nm
-      		     if b 
-		     then removeFile nm 
-		     else return ()
- 		| nm <- generated_markdown 
-		]
--}
-main2 _ = error "bad argument: expecting build or clean"
+        -- wait a second, for things to start
+       threadDelay (2 * 1000 * 1000)
+
+       _browser <- createProcess (proc "/usr/bin/open" ["-a","/Applications/Google Chrome.app","http://localhost:3000/?height=384&width=512"])
+        -- wait 2 seconds, for things to start
+       threadDelay (3 * 1000 * 1000)
+       terminateProcess ghc
+
+       putStrLn ("[Done]")

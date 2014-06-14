@@ -14,6 +14,7 @@ This is our first example, a single line.
     import Wiki
     
     main = blankCanvas 3000 $ \ context -> do
+    
             send context $ do
                     moveTo(50,50)
                     lineTo(200,100)
@@ -21,4 +22,6 @@ This is our first example, a single line.
                     strokeStyle "red"
                     stroke()
     
-            snapShot context "Trivial.png"
+            snapShot context "images/Trivial.png"
+    
+            

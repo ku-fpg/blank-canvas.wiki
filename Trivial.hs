@@ -4,6 +4,7 @@ import Graphics.Blank
 import Wiki
 
 main = blankCanvas 3000 $ \ context -> do
+
         send context $ do
                 moveTo(50,50)
                 lineTo(200,100)
@@ -11,4 +12,6 @@ main = blankCanvas 3000 $ \ context -> do
                 strokeStyle "red"
                 stroke()
 
-        snapShot context "Trivial.png"
+        snapShot context "images/Trivial.png"
+
+        
