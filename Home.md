@@ -1,3 +1,3 @@
 Welcome to the blank-canvas wiki!
 
-![](fan.jpg)
+[[images/fan.png]]
