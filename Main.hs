@@ -29,19 +29,20 @@ update fileName = do
 		return (ln : lns)
        txts <- loop 
        hClose h
-       print txts
+--       print txts
        let textToKeep = takeWhile (not . (code_header `isPrefixOf`)) $ txts
-       print textToKeep
+--       print textToKeep
        
        txt <- readFile (replaceExtension fileName ".hs")
-       print txt
+--       print txt
        
-       putStr $ unlines $
+       h <- openFile fileName WriteMode
+       hPutStr h $ unlines $
                textToKeep ++
                [code_header] ++
                [""] ++
                [ "    " ++ xs | xs <- lines txt ]
-              
+       hClose h              
 
 --       h <- openFile fileName ReadMode
 
