@@ -17,18 +17,41 @@ snapShot :: Context -> FilePath -> IO ()
 snapShot context fileName = do
         txt <- send context $ do
                 (width,height) <- size
-                -- print a border, because we can (looks better in wiki)
-                beginPath()
-                moveTo(0,0)
-                lineTo(width,0)
-                lineTo(width,height)
-                lineTo(0,height)
-                closePath()
-                lineWidth 1
-                strokeStyle "black"
-                stroke()
-                -- read the whole canvas
-                toDataURL()
+
+                tempCanvas <- newCanvas (round (width + 20),round (height + 20))
+
+                with tempCanvas $ do
+                        -- print a border, because we can (looks better in wiki)
+
+                        save()
+                        beginPath()
+                        moveTo(0,0)
+                        lineTo(width,0)
+                        lineTo(width,height)
+                        lineTo(0,height)
+                        closePath()
+                        fillStyle "white"
+
+                        shadowOffsetX 10
+                        shadowOffsetY 10;
+                        shadowBlur 15;
+                        shadowColor "#999";
+
+                        fill()
+
+                        shadowOffsetX 0
+                        shadowOffsetY 0
+                        shadowBlur 0
+                        lineWidth 1
+                        strokeStyle "black"
+
+                        stroke()
+
+                        restore()
+                        
+                        drawImage(top, [1,1])
+                        toDataURL() -- of tempCanvas
+
         B.writeFile fileName $ decodeLenient $ B.pack $ fmap (fromIntegral . ord) $ tail $ dropWhile (/= ',') $ txt
         
 
@@ -36,7 +59,7 @@ wiki :: a -> a
 wiki = id
 
 close :: Context -> IO ()
-close context = send context $ eval "open(location, '_self').close()"
+close context = return () -- send context $ eval "open(location, '_self').close()"
 
 quit :: IO a
 quit = exitSuccess
