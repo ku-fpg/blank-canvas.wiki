@@ -41,15 +41,14 @@ update fileName = do
                        textToKeep ++
                        [code_header] ++
                        [""] ++
-                       [ "    " ++ xs | xs <- lines txt ]
+                       ["````Haskell"] ++
+                       [ xs | xs <- lines txt ]  ++
+                       ["````"]
+
 
        if unlines (lines new) == unlines txts then putStrLn ("Not updating: " ++ fileName) else do
                h <- openFile fileName WriteMode
-               hPutStr h $ unlines $
-                       textToKeep ++
-                       [code_header] ++
-                       [""] ++
-                       [ "    " ++ xs | xs <- lines txt ]
+               hPutStr h new
                hClose h              
                putStrLn ("Updated: " ++ fileName) 
 
@@ -65,7 +64,10 @@ update fileName = do
         -- wait a second, for things to start
        threadDelay (2 * 1000 * 1000)
 
-       _browser <- createProcess (proc "/usr/bin/open" ["-a","/Applications/Google Chrome.app","http://localhost:3000/?height=384&width=512"])
+       _browser <- createProcess (proc "/usr/bin/open" 
+                               ["-a"
+                               ,"/Applications/Google Chrome.app"
+                               ,"http://localhost:3000/?height=384&width=512"])
         -- wait 2 seconds, for things to start
        threadDelay (3 * 1000 * 1000)
        terminateProcess ghc
