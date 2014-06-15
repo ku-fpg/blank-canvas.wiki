@@ -2,9 +2,14 @@
 
 This tutorial is in the form of executable examples.
 
-#### First Examples
+#### Examples
 
  * Simple [[Red Line]]
  * [[Rotating Square]]
+ * [[Tic Tac Toe]] Game
+
+### Basic HTML5 Canvas
+
+### Optimization of Blank Canvas
 
 
