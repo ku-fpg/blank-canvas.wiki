@@ -1,7 +1,7 @@
 module Main where
 
 import Graphics.Blank
-import Wiki -- (384,512)
+import Wiki -- (200,600)
 
 main = blankCanvas 3000 $ \ context -> do
         send context $ do
