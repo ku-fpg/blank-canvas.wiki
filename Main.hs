@@ -14,7 +14,14 @@ import System.Directory
 examples = ["Red-Line.md","Rotating-Square.md"]
 
 main :: IO ()
-main = sequence_ [ update file | file <- examples ]
+main = do
+        args <- getArgs
+        main2 args
+
+
+main2 :: [String] -> IO ()
+main2 [] = sequence_ [ update file | file <- examples ]
+main2 names = sequence_ [ update file | file <- names ]
 
 code_header = "````Haskell"
 
