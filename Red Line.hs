@@ -11,5 +11,5 @@ main = blankCanvas 3000 $ \ context -> do
                 strokeStyle "red"
                 stroke()
 
-        wiki $ snapShot context "images/Trivial.png"
+        wiki $ snapShot context "images/Red_Line.png"
         wiki $ close context

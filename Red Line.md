@@ -1,6 +1,6 @@
 This is our first example, a single red line.
 
-[[images/Trivial.png]]
+[[images/Red_Line.png]]
 
 ````Haskell
 module Main where
