@@ -19,13 +19,13 @@ So `runghc Red_Line.hs`, then goto [http://localhost:3000/](http://localhost:300
 ````Haskell
 module Main where
 
-import Graphics.Blank
+import Graphics.Blank                     -- import the blank canvas
 
-main = blankCanvas 3000 $ \ context -> do
-        send context $ do
+main = blankCanvas 3000 $ \ context -> do -- start blank canvas on port 3000
+        send context $ do                 -- send this set of commands to the specific context
                 moveTo(50,50)
                 lineTo(200,100)
                 lineWidth 10
                 strokeStyle "red"
-                stroke()
+                stroke()                  -- this draws the ink into the canvas
 ````
