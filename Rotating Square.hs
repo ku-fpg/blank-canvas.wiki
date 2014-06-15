@@ -30,6 +30,6 @@ loop context n = do
         v <- wiki $ return $ floor (n*100)
         wiki $ whenM (floor(n * 100) `mod` 10 == 0) $ do
                 wiki $ snapShot context $ "images/Rotating_Square_" ++ show v ++ ".png"
-                wiki $ whenM (v == 40) $ close context
+                wiki $ whenM (v == 50) $ close context
         loop context (n + 0.01)
 

@@ -3,6 +3,7 @@
 [[images/Rotating_Square_20.png]]
 [[images/Rotating_Square_30.png]]
 [[images/Rotating_Square_40.png]]
+[[images/Rotating_Square_50.png]]
 
 ````Haskell
 module Main where
