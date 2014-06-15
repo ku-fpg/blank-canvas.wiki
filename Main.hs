@@ -11,7 +11,7 @@ import Control.Concurrent
 import Data.Char
 import System.Directory
 
-examples = ["Trivial.md","Rotating Square.md"]
+examples = ["Red_Line.md","Rotating_Square.md"]
 
 main :: IO ()
 main = sequence_ [ update file | file <- examples ]
