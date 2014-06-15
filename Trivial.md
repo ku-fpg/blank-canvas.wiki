@@ -1,8 +1,8 @@
+This is our first example, a single red line.
+
 [[images/Trivial.png]]
 
-This is our first example, a single line.
-
-````Haskell
+````{.Haskell .numberLines}
 module Main where
 
 import Graphics.Blank
