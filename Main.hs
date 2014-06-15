@@ -44,15 +44,23 @@ update fileName = do
                 $ reverse
                 [ ln 
                 | ln <- lines txt 
-                , not ("wiki $" `isInfixOf` ln) -- remove the wiki stuff
-                , not ("import Wiki" `isPrefixOf` ln) -- remove the wiki stuff
+                , not ("wiki $" `isInfixOf` ln)         -- remove the wiki stuff
+                , not ("import Wiki" `isPrefixOf` ln)
                 ]
                        
+        let (h,w) = head $
+              [ case words ln of
+                 [_,_,_,n] -> read n
+                 _ -> (384,512)
+              | ln <- lines txt 
+              , "import Wiki" `isPrefixOf` ln
+              ] ++ [(384,512)]
+
+
 --       print txt
         
         let new = unlines $
                        textToKeep ++
-                       [""] ++
                        ["````Haskell"] ++
                        prog  ++
                        ["````"]
@@ -80,7 +88,7 @@ update fileName = do
         _browser <- createProcess (proc "/usr/bin/open" 
                                ["-a"
                                ,"/Applications/Google Chrome.app"
-                               ,"http://localhost:3000/?height=384&width=512"])
+                               ,"http://localhost:3000/?height=" ++ show h ++ "&width=" ++ show w])
          -- wait 2 seconds, for things to start
         threadDelay (3 * 1000 * 1000)
         terminateProcess ghc

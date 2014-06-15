@@ -1,10 +1,9 @@
 module Main where
 
 import Graphics.Blank
-import Wiki
+import Wiki -- (384,512)
 
 main = blankCanvas 3000 $ \ context -> do
-
         send context $ do
                 moveTo(50,50)
                 lineTo(200,100)

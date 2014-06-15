@@ -11,7 +11,7 @@ snapShot :: Context -> FilePath -> IO ()
 snapShot context fileName = do
         txt <- send context $ do
                 (width,height) <- size
-                -- print a border
+                -- print a border, because we can (looks better in wiki)
                 beginPath()
                 moveTo(0,0)
                 lineTo(width,0)
