@@ -1,5 +1,12 @@
 [[images/Rotating_Square.gif]]
 
+This example shows how to do basic animations.
+ * We have a recursive function, `loop`.
+ * At the start of each iteration, we clear the screen.
+ * We move to the center of the canvas, and draw a green rotated square.
+ * We then pause for a short while. (This is critical to the animation smoothness)
+ * We then recursive with a slightly rotated value.
+
 ````Haskell
 module Main where
 
