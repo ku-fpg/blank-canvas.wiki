@@ -1,9 +1,9 @@
 This is our first example, a single red line.
 
-Import the library, then call `blankCanvas` to initiate a web service. For each blank-canvas page requested,
+To use **blank-canvas**, we import the library, then call `blankCanvas` to initiate a web service,
+in this example, on port 3000. This means that there a blank-canvas page on http://localhost:3000/
+Now, for each new blank-canvas page requested,
 the second argument of `blankCanvas` is invoked with a session-specific `context`.
-
-The web address is typically http://localhost:3000/
 
 In this example, we `send` to session-specific page commands to draw a red line by
  * Placing the start of a path at (50,50)
@@ -11,6 +11,8 @@ In this example, we `send` to session-specific page commands to draw a red line 
  * Setting the line width to 10
  * Setting the stroke style (color) to red
  * Finally, performing these commands on our canvas, using `stroke`.
+
+So `runghc Example.hs`, then goto http://localhost:3000/.
 
 [[images/Red_Line.png]]
 
