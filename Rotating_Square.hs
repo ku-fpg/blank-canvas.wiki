@@ -2,7 +2,7 @@ module Main where
 
 import Graphics.Blank
 import Control.Concurrent
-import Wiki -- (300,300)
+import Wiki -- (384,384)
 
 
 main = blankCanvas 3000 $ \ context -> do
