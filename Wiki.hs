@@ -8,6 +8,9 @@ import qualified Data.ByteString as B
 import Data.Char
 import System.Exit
 import qualified Control.Monad as M
+import Text.Printf
+import Data.Time.Clock
+import Data.Time.Clock.POSIX
 
 snapShot :: Context -> FilePath -> IO ()
 snapShot context fileName = do
@@ -39,3 +42,8 @@ quit = exitSuccess
 
 whenM :: Monad m => Bool -> m () -> m ()
 whenM = M.when
+
+anim_png :: String -> IO String
+anim_png nm = do
+   n <- getPOSIXTime                
+   return $ nm ++ printf "_%013d" (floor (fromRational (toRational n) * 1000) :: Integer) ++ ".png"

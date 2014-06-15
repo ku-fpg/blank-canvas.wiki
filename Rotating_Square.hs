@@ -28,8 +28,9 @@ loop context n = do
                 restore()
         threadDelay (20 * 1000)	
         v <- wiki $ return $ floor (n*100)
-        wiki $ whenM (floor(n * 100) `mod` 10 == 0) $ do
-                wiki $ snapShot context $ "images/Rotating_Square_" ++ show v ++ ".png"
+        wiki $ whenM (floor(n * 100) `mod` 2 == 0) $ do
+                file <- wiki $ anim_png "tmp/RS"
+                wiki $ snapShot context $ file
                 wiki $ whenM (v == 50) $ close context
         loop context (n + 0.01)
 
