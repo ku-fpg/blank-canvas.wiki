@@ -27,9 +27,9 @@ snapShot context fileName = do
                         save()
                         beginPath()
                         moveTo(0.5,0.5)
-                        lineTo(width+0.5,0.5)
-                        lineTo(width+0.5,height+0.5)
-                        lineTo(0.5,height+0.5)
+                        lineTo(width+1.5,0.5)
+                        lineTo(width+1.5,height+1.5)
+                        lineTo(0.5,height+1.5)
                         closePath()
                         fillStyle "white"
 
