@@ -9,18 +9,19 @@ import System.Environment
 import System.IO
 import Data.List
 import Control.Concurrent
+import Data.Char
 
 examples = ["Trivial.md"]
 
 main :: IO ()
 main = sequence_ [ update file | file <- examples ]
 
-code_header = "## Code"
+code_header = "````Haskell"
 
 update :: String -> IO ()
 update fileName = do
-       h <- openFile fileName ReadMode
-       let loop = do
+        h <- openFile fileName ReadMode
+        let loop = do
        	     b <- hIsEOF h 
 	     if b
 	     then return []
@@ -28,50 +29,62 @@ update fileName = do
     	   	ln <- hGetLine h
 		lns <- loop
 		return (ln : lns)
-       txts <- loop 
-       hClose h
+        txts <- loop 
+        hClose h
 --       print txts
-       let textToKeep = takeWhile (not . (code_header `isPrefixOf`)) $ txts
---       print textToKeep
-       
-       txt <- readFile (replaceExtension fileName ".hs")
+
+        let p = not . (code_header `isPrefixOf`)
+        let textToKeep = takeWhile p txts
+
+        txt <- readFile (replaceExtension fileName ".hs")
+
+
+        let prog = reverse
+                $ dropWhile (all isSpace)
+                $ reverse
+                [ ln 
+                | ln <- lines txt 
+                , not ("wiki $" `isInfixOf` ln) -- remove the wiki stuff
+                , not ("import Wiki" `isPrefixOf` ln) -- remove the wiki stuff
+                ]
+                       
 --       print txt
         
-       let new = unlines $
+        let new = unlines $
                        textToKeep ++
-                       [code_header] ++
                        [""] ++
                        ["````Haskell"] ++
-                       [ xs | xs <- lines txt ]  ++
+                       prog  ++
                        ["````"]
 
 
-       if unlines (lines new) == unlines txts then putStrLn ("Not updating: " ++ fileName) else do
+
+        if unlines (lines new) == unlines txts then putStrLn ("Not updating: " ++ fileName) else do
                h <- openFile fileName WriteMode
                hPutStr h new
                hClose h              
                putStrLn ("Updated: " ++ fileName) 
 
-       -- Now, run the example
-       putStrLn ("Rebuilding examples for: " ++ fileName)
-       (_,_,_,ghc) <- createProcess (proc "ghc" ["-ignore-dot-ghci","-x","hs"
+        -- Now, run the example
+        putStrLn ("Rebuilding examples for: " ++ fileName)
+        (_,_,_,ghc) <- createProcess (proc "ghc" ["-ignore-dot-ghci","-x","hs"
                                                 ,"-e",":set prog \"Trivial.hs\""
                                                 ,"-e",":main []"
                                                 ,"Trivial.hs"
                                                 ])
                                                 
 
-        -- wait a second, for things to start
-       threadDelay (2 * 1000 * 1000)
-
-       _browser <- createProcess (proc "/usr/bin/open" 
+         -- wait a second, for things to start
+        threadDelay (2 * 1000 * 1000)
+ 
+        _browser <- createProcess (proc "/usr/bin/open" 
                                ["-a"
                                ,"/Applications/Google Chrome.app"
                                ,"http://localhost:3000/?height=384&width=512"])
-        -- wait 2 seconds, for things to start
-       threadDelay (3 * 1000 * 1000)
-       terminateProcess ghc
+         -- wait 2 seconds, for things to start
+        threadDelay (3 * 1000 * 1000)
+        terminateProcess ghc
 
-       putStrLn ("[Done]")
+        putStrLn ("[Done]")
 
         -- open(location, '_self').close();

@@ -25,3 +25,6 @@ snapShot context fileName = do
                 toDataURL()
         B.writeFile fileName $ decodeLenient $ B.pack $ fmap (fromIntegral . ord) $ tail $ dropWhile (/= ',') $ txt
         
+
+wiki :: a -> a
+wiki = id
