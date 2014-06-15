@@ -17,6 +17,7 @@ So `runghc Red_Line.hs`, then goto [http://localhost:3000/](http://localhost:300
 [[images/Red_Line.png]]
 
 ````Haskell
+{-# LANGUAGE OverloadedStrings #-}
 module Main where
 
 import Graphics.Blank                     -- import the blank canvas

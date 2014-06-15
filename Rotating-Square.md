@@ -8,6 +8,7 @@ This example shows how to do basic animations.
  * We then recursive with a slightly rotated value.
 
 ````Haskell
+{-# LANGUAGE OverloadedStrings #-}
 module Main where
 
 import Graphics.Blank

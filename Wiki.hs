@@ -1,3 +1,4 @@
+{-# LANGUAGE OverloadedStrings #-}
 -- wiki generator support
 
 module Wiki where
