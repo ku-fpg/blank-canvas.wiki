@@ -31,12 +31,12 @@ snapShot context fileName = do
                         lineTo(0,height)
                         closePath()
                         fillStyle "white"
-
+{-
                         shadowOffsetX 10
                         shadowOffsetY 10;
                         shadowBlur 15;
                         shadowColor "#999";
-
+-}
                         fill()
 
                         shadowOffsetX 0
