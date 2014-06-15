@@ -1,6 +1,8 @@
-## Canvas
-
 [[images/Trivial.png]]
+
+<img src="images/Trivial.png"/>
+
+***
 
 ## Commentary
 
