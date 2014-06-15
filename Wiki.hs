@@ -25,18 +25,18 @@ snapShot context fileName = do
 
                         save()
                         beginPath()
-                        moveTo(0,0)
-                        lineTo(width,0)
-                        lineTo(width,height)
-                        lineTo(0,height)
+                        moveTo(0.5,0.5)
+                        lineTo(width+0.5,0.5)
+                        lineTo(width+0.5,height+0.5)
+                        lineTo(0.5,height+0.5)
                         closePath()
                         fillStyle "white"
-{-
+
                         shadowOffsetX 10
                         shadowOffsetY 10;
                         shadowBlur 15;
                         shadowColor "#999";
--}
+
                         fill()
 
                         shadowOffsetX 0
@@ -49,7 +49,7 @@ snapShot context fileName = do
 
                         restore()
                         
-                        drawImage(top, [1,1])
+                        drawImage(top,[1,1])
                         toDataURL() -- of tempCanvas
 
         B.writeFile fileName $ decodeLenient $ B.pack $ fmap (fromIntegral . ord) $ tail $ dropWhile (/= ',') $ txt
