@@ -11,6 +11,7 @@ import qualified Control.Monad as M
 import Text.Printf
 import Data.Time.Clock
 import Data.Time.Clock.POSIX
+import System.Process
 
 snapShot :: Context -> FilePath -> IO ()
 snapShot context fileName = do
@@ -46,4 +47,9 @@ whenM = M.when
 anim_png :: String -> IO String
 anim_png nm = do
    n <- getPOSIXTime                
-   return $ nm ++ printf "_%013d" (floor (fromRational (toRational n) * 1000) :: Integer) ++ ".png"
+   return $ "tmp/" ++ nm ++ printf "_%013d" (floor (fromRational (toRational n) * 1000) :: Integer) ++ ".png"
+
+build_anim :: String -> IO ()
+build_anim nm = do
+       callCommand $ "convert -delay 5 -loop 0 -dispose background tmp/" ++ nm ++ "_*.png images/" ++ nm ++ ".gif"
+       return ()

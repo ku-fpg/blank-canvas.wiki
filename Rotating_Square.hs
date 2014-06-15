@@ -27,10 +27,10 @@ loop context n = do
                 stroke()
                 restore()
         threadDelay (20 * 1000)	
-        v <- wiki $ return $ floor (n*100)
-        wiki $ whenM (floor(n * 100) `mod` 2 == 0) $ do
-                file <- wiki $ anim_png "tmp/RS"
+        v <- wiki $ return $ round (n*100)
+        wiki $ whenM (v `mod` 2 == 0) $ do
+                file <- wiki $ anim_png "Rotating_Square"
                 wiki $ snapShot context $ file
-                wiki $ whenM (v == 50) $ close context
+                wiki $ whenM (v == 48) $ do { build_anim "Rotating_Square"; close context }
         loop context (n + 0.01)
 
