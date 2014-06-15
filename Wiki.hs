@@ -9,7 +9,19 @@ import Data.Char
 
 snapShot :: Context -> FilePath -> IO ()
 snapShot context fileName = do
-        -- read the whole canvas
-        txt <- send context $ toDataURL()
+        txt <- send context $ do
+                (width,height) <- size
+                -- print a border
+                beginPath()
+                moveTo(0,0)
+                lineTo(width,0)
+                lineTo(width,height)
+                lineTo(0,height)
+                closePath()
+                lineWidth 1
+                strokeStyle "black"
+                stroke()
+                -- read the whole canvas
+                toDataURL()
         B.writeFile fileName $ decodeLenient $ B.pack $ fmap (fromIntegral . ord) $ tail $ dropWhile (/= ',') $ txt
         

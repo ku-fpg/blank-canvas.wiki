@@ -73,3 +73,5 @@ update fileName = do
        terminateProcess ghc
 
        putStrLn ("[Done]")
+
+        -- open(location, '_self').close();
