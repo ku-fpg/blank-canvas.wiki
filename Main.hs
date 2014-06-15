@@ -1,6 +1,5 @@
 -- Shake Generator for wiki pages
 
-import Development.Shake hiding (getDirectoryContents)
 import Development.Shake.FilePath
 import System.Process
 import System.Directory (removeFile)
@@ -10,8 +9,9 @@ import System.IO
 import Data.List
 import Control.Concurrent
 import Data.Char
+import System.Directory
 
-examples = ["Trivial.md"]
+examples = ["Trivial.md","Rotating Square.md"]
 
 main :: IO ()
 main = sequence_ [ update file | file <- examples ]
@@ -20,23 +20,29 @@ code_header = "````Haskell"
 
 update :: String -> IO ()
 update fileName = do
-        h <- openFile fileName ReadMode
-        let loop = do
-       	     b <- hIsEOF h 
-	     if b
-	     then return []
-	     else do
-    	   	ln <- hGetLine h
-		lns <- loop
-		return (ln : lns)
-        txts <- loop 
-        hClose h
+        b <- doesFileExist fileName
+        txts <- if b then do
+                        h <- openFile fileName ReadMode
+                        let loop = do
+                       	     b <- hIsEOF h 
+                	     if b
+                	     then return []
+                	     else do
+                    	   	ln <- hGetLine h
+                		lns <- loop
+                		return (ln : lns)
+                        txts <- loop 
+                        hClose h
+                        return txts
+                else return []         
 --       print txts
 
         let p = not . (code_header `isPrefixOf`)
         let textToKeep = takeWhile p txts
 
-        txt <- readFile (replaceExtension fileName ".hs")
+        let haskell_file = (replaceExtension fileName ".hs")
+
+        txt <- readFile haskell_file
 
 
         let prog = reverse
@@ -76,9 +82,9 @@ update fileName = do
         -- Now, run the example
         putStrLn ("Rebuilding examples for: " ++ fileName)
         (_,_,_,ghc) <- createProcess (proc "ghc" ["-ignore-dot-ghci","-x","hs"
-                                                ,"-e",":set prog \"Trivial.hs\""
+                                                ,"-e",":set prog " ++ show haskell_file
                                                 ,"-e",":main []"
-                                                ,"Trivial.hs"
+                                                ,haskell_file
                                                 ])
                                                 
 
