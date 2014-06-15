@@ -11,7 +11,7 @@ import Control.Concurrent
 import Data.Char
 import System.Directory
 
-examples = ["Red_Line.md","Rotating_Square.md"]
+examples = ["Red-Line.md","Rotating-Square.md"]
 
 main :: IO ()
 main = sequence_ [ update file | file <- examples ]
@@ -40,7 +40,7 @@ update fileName = do
         let p = not . (code_header `isPrefixOf`)
         let textToKeep = takeWhile p txts
 
-        let haskell_file = (replaceExtension fileName ".hs")
+        let haskell_file = map (\ c -> if c == '-' then '_' else c) $ replaceExtension fileName ".hs"
 
         txt <- readFile haskell_file
 
