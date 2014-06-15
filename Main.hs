@@ -61,13 +61,13 @@ update fileName = do
                 , not ("import Wiki" `isPrefixOf` ln)
                 ]
                        
-        let (h,w) = head $
+        let (w,h) = head $
               [ case words ln of
                  [_,_,_,n] -> read n
-                 _ -> (384,512)
+                 _ -> (512,384)
               | ln <- lines txt 
               , "import Wiki" `isPrefixOf` ln
-              ] ++ [(384,512)]
+              ] ++ [(512,384)]
 
 
 --       print txt
