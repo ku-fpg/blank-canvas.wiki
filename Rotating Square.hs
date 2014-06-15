@@ -29,7 +29,7 @@ loop context n = do
         threadDelay (20 * 1000)	
         v <- wiki $ return $ floor (n*100)
         wiki $ whenM (floor(n * 100) `mod` 10 == 0) $ do
-                wiki $ snapShot context $ "images/Rotating Square " ++ show v ++ ".png"
+                wiki $ snapShot context $ "images/Rotating_Square_" ++ show v ++ ".png"
                 wiki $ whenM (v == 40) $ close context
         loop context (n + 0.01)
 

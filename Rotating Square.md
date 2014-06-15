@@ -1,8 +1,8 @@
-[[images/Rotating Square 0.png]]
-[[images/Rotating Square 10.png]]
-[[images/Rotating Square 20.png]]
-[[images/Rotating Square 30.png]]
-[[images/Rotating Square 40.png]]
+[[images/Rotating_Square_0.png]]
+[[images/Rotating_Square_10.png]]
+[[images/Rotating_Square_20.png]]
+[[images/Rotating_Square_30.png]]
+[[images/Rotating_Square_40.png]]
 
 ````Haskell
 module Main where
