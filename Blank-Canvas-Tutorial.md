@@ -10,6 +10,11 @@ This tutorial is in the form of executable examples.
 
 ### Basic HTML5 Canvas
 
+The HTML5 Canvas operations are transliterations of the JavaScript API.
+A good starting point is a HTML5 Canvas Cheat Sheet,
+http://www.nihilogic.dk/labs/canvas_sheet/HTML5_Canvas_Cheat_Sheet.pdf,
+or the HTML5 tutorial, http://www.html5canvastutorials.com/.
+
 ### Optimization of Blank Canvas
 
 
