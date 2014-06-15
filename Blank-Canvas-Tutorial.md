@@ -4,6 +4,7 @@ This tutorial is in the form of executable examples.
 
 #### First Examples
 
- * [[Trivial]] First Red Line
+ * Simple [[Red Line]]
+ * [[Rotating Square]]
 
 
