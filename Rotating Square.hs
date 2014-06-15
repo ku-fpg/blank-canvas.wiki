@@ -2,6 +2,8 @@ module Main where
 
 import Graphics.Blank
 import Control.Concurrent
+import Wiki -- (300,300)
+
 
 main = blankCanvas 3000 $ \ context -> do
      loop context (0 :: Float)
@@ -24,6 +26,10 @@ loop context n = do
                 strokeStyle "green"
                 stroke()
                 restore()
-	threadDelay (20 * 1000)	
+        threadDelay (20 * 1000)	
+        v <- wiki $ return $ floor (n*100)
+        wiki $ whenM (floor(n * 100) `mod` 10 == 0) $ do
+                wiki $ snapShot context $ "images/Rotating Square " ++ show v ++ ".png"
+                wiki $ whenM (v == 40) $ close context
         loop context (n + 0.01)
 

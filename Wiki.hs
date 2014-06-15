@@ -6,6 +6,8 @@ import Graphics.Blank
 import Data.ByteString.Base64  -- Not sure why to use this, vs this *.URL version. This one works, though.
 import qualified Data.ByteString as B
 import Data.Char
+import System.Exit
+import qualified Control.Monad as M
 
 snapShot :: Context -> FilePath -> IO ()
 snapShot context fileName = do
@@ -28,3 +30,12 @@ snapShot context fileName = do
 
 wiki :: a -> a
 wiki = id
+
+close :: Context -> IO ()
+close context = send context $ eval "open(location, '_self').close()"
+
+quit :: IO a
+quit = exitSuccess
+
+whenM :: Monad m => Bool -> m () -> m ()
+whenM = M.when

@@ -12,3 +12,4 @@ main = blankCanvas 3000 $ \ context -> do
                 stroke()
 
         wiki $ snapShot context "images/Trivial.png"
+        wiki $ close context
