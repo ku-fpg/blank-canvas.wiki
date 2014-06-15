@@ -32,6 +32,6 @@ loop context n = do
         wiki $ whenM (v `mod` 2 == 0) $ do
                 file <- wiki $ anim_png "Rotating_Square"
                 wiki $ snapShot context $ file
-                wiki $ whenM (v == 48) $ do { build_anim "Rotating_Square"; close context }
+                wiki $ whenM (v == 48) $ do { build_anim "Rotating_Square" 5; close context }
         loop context (n + 0.01)
 

@@ -13,6 +13,8 @@ import Text.Printf
 import Data.Time.Clock
 import Data.Time.Clock.POSIX
 import System.Process
+import Data.Text.Encoding
+import qualified Data.Text as Text
 
 snapShot :: Context -> FilePath -> IO ()
 snapShot context fileName = do
@@ -26,10 +28,10 @@ snapShot context fileName = do
 
                         save()
                         beginPath()
-                        moveTo(0.5,0.5)
-                        lineTo(width+1.5,0.5)
-                        lineTo(width+1.5,height+1.5)
-                        lineTo(0.5,height+1.5)
+                        moveTo(1,1)
+                        lineTo(width+1,1)
+                        lineTo(width+1,height+1)
+                        lineTo(1,height+1)
                         closePath()
                         fillStyle "white"
 
@@ -39,6 +41,13 @@ snapShot context fileName = do
                         shadowColor "#999";
 
                         fill()
+
+                        beginPath()
+                        moveTo(0.5,0.5)
+                        lineTo(width+1.5,0.5)
+                        lineTo(width+1.5,height+1.5)
+                        lineTo(0.5,height+1.5)
+                        closePath()
 
                         shadowOffsetX 0
                         shadowOffsetY 0
@@ -53,14 +62,14 @@ snapShot context fileName = do
                         drawImage(top,[1,1])
                         toDataURL() -- of tempCanvas
 
-        B.writeFile fileName $ decodeLenient $ B.pack $ fmap (fromIntegral . ord) $ tail $ dropWhile (/= ',') $ txt
+        B.writeFile fileName $ decodeLenient $ encodeUtf8 $ Text.tail $ Text.dropWhile (/= ',') $ txt
         
 
 wiki :: a -> a
 wiki = id
 
 close :: Context -> IO ()
-close context = return () -- send context $ eval "open(location, '_self').close()"
+close context = send context $ eval "open(location, '_self').close()"
 
 quit :: IO a
 quit = exitSuccess
@@ -73,7 +82,7 @@ anim_png nm = do
    n <- getPOSIXTime                
    return $ "tmp/" ++ nm ++ printf "_%013d" (floor (fromRational (toRational n) * 1000) :: Integer) ++ ".png"
 
-build_anim :: String -> IO ()
-build_anim nm = do
-       callCommand $ "convert -delay 5 -loop 0 -dispose background tmp/" ++ nm ++ "_*.png images/" ++ nm ++ ".gif"
+build_anim :: String -> Int -> IO ()
+build_anim nm pz = do
+       callCommand $ "convert -delay " ++ show pz ++ " -loop 0 -dispose background tmp/" ++ nm ++ "_*.png images/" ++ nm ++ ".gif"
        return ()
