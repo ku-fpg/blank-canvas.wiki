@@ -1,14 +1,6 @@
 [[images/Trivial.png]]
 
-<img src="images/Trivial.png"/>
-
-***
-
-## Commentary
-
 This is our first example, a single line.
-
-## Code
 
 ````Haskell
 module Main where
