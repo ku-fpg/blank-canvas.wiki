@@ -11,7 +11,7 @@ import Control.Concurrent
 import Data.Char
 import System.Directory
 
-examples = ["Red-Line.md","Rotating-Square.md","Tic-Tac-Toe.md"]
+examples = ["Red-Line.md","Rotating-Square.md","Tic-Tac-Toe.md","Favicon.md"]
 
 main :: IO ()
 main = do
