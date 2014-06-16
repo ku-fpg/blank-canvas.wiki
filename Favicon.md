@@ -54,7 +54,4 @@ main = blankCanvas 3000 $ \ context -> do -- start blank canvas on port 3000
              textBaseline "top"
              textAlign "center"
              strokeText("Canvas",16,11)             
-
-        txt <- send context $ toDataURL()
-        print txt
 ````
