@@ -10,8 +10,8 @@ The `Canvas` monad forms a JavaScript/Canvas DSL, and we, where possible, stick 
 # Complete Examples
 
  * Simple [[Red Line]]
- * [[Rotating Square]]
- * [[Tic Tac Toe]] Game
+ * [[Rotating Square]] :cinema:
+ * [[Tic Tac Toe]] Game :cinema:
 
 # Basic HTML5 Canvas
 
