@@ -1,6 +1,7 @@
 [[images/Line.png]]
 
-[Line in JavaScript](http://www.html5canvastutorials.com/tutorials/html5-canvas-lines/)
+
+[Line in JavaScript](http://www.html5canvastutorials.com/tutorials/html5-canvas-lines/) 
 
 #### Line.hs
 
