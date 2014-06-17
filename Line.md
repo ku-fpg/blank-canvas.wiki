@@ -1,6 +1,7 @@
 [[images/Line.png]]
 
-(Example transliterated from <http://www.html5canvastutorials.com/tutorials/html5-canvas-lines/>)
+[Original JavaScript](http://www.html5canvastutorials.com/tutorials/html5-canvas-lines/)
+
 ````Haskell
 {-# LANGUAGE OverloadedStrings #-}
 module Main where
