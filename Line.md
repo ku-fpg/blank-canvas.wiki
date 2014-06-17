@@ -1,4 +1,4 @@
-Draw a single line. [[Original in JavaScript](http://www.html5canvastutorials.com/tutorials/html5-canvas-lines/)]
+Draw a single line. &laquo;[original JavaScript version](http://www.html5canvastutorials.com/tutorials/html5-canvas-lines/)&raquo;
 
 [[images/Line.png]]
 
