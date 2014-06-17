@@ -5,11 +5,11 @@
 {-# LANGUAGE OverloadedStrings #-}
 module Main where
 
-import Graphics.Blank                     -- import the blank canvas
+import Graphics.Blank
 
-main = blankCanvas 3000 $ \ context -> do -- start blank canvas on port 3000
-    send context $ do                 -- send commands to this specific context
-	moveTo(100,150)
-	lineTo(450,50)
-	stroke()
+main = blankCanvas 3000 $ \ context -> do
+    send context $ do
+        moveTo(100,150)
+        lineTo(450,50)
+        stroke()
 ````

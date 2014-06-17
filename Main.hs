@@ -75,7 +75,7 @@ update fileName = do
         let new = unlines $
                        textToKeep ++
                        ["````Haskell"] ++
-                       prog  ++
+                       map (untabify 0) prog  ++
                        ["````"]
 
 
@@ -109,3 +109,10 @@ update fileName = do
         putStrLn ("[Done]")
 
         -- open(location, '_self').close();
+
+
+untabify n [] = []
+untabify n (c:cs) | c == '\t' = let t = 8 - n `mod` 8 in take t (cycle " ") ++ untabify (n + t) cs
+                  | otherwise = c : untabify (n + 1) cs 
+
+ 
