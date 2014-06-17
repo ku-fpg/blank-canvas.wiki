@@ -2,7 +2,7 @@
 module Main where
 
 import Graphics.Blank                     -- import the blank canvas
-import Wiki -- (500,200)
+import Wiki -- (578,200)
 
 main = blankCanvas 3000 $ \ context -> do -- start blank canvas on port 3000
     send context $ do                 -- send commands to this specific context
