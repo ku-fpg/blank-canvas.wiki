@@ -1,6 +1,8 @@
 [[images/Line.png]]
 
-[Original JavaScript](http://www.html5canvastutorials.com/tutorials/html5-canvas-lines/)
+[Line in JavaScript](http://www.html5canvastutorials.com/tutorials/html5-canvas-lines/)
+
+#### Line.hs
 
 ````Haskell
 {-# LANGUAGE OverloadedStrings #-}
@@ -14,3 +16,4 @@ main = blankCanvas 3000 $ \ context -> do
         lineTo(450,50)
         stroke()
 ````
+
