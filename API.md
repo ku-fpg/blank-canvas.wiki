@@ -22,9 +22,18 @@ Here are the main `Canvas` monadic functions, in both JavaScript and Haskell.
 
 | JavaScript           | Haskell Type               |
 |----------------------|----------------------------|
-| void scale :: (Float, Float) | (Float, Float) -> Canvas () |
-| void rotate(Float)                | Float -> Canvas () |
-| void translate :: (Float, Float)  | (Float, Float) -> Canvas () |
-| void transform :: (Float, Float, Float, Float, Float, Float) | (Float, Float, Float, Float, Float, Float)-> Canvas () |
-| void setTransform (Float, Float, Float, Float, Float, Float) | -> (Float, Float, Float, Float, Float, Float) Canvas () |
+| void scale(float, float) | (Float, Float) -> Canvas () |
+| void rotate(float)						    | Float -> Canvas () |
+| void translate (float, float)  			      	    | (Float, Float) -> Canvas () |
+| void transform(float, float, float, float, float, float) 	    | (Float, Float, Float, Float, Float, Float)-> Canvas () |
+| void setTransform(float, float, float, float, float, float) 	    |  (Float, Float, Float, Float, Float, Float) Canvas () |
+
+### Image drawing
+
+| JavaScript           | Haskell Type               |
+|----------------------|----------------------------|
+| void drawImage (Object image, float dx, float dy, [Optional] float dw, float dh) | Image image => (image, [Float]) -> Canvas () |
+| void drawImage( Object image, float sx, float sy, float sw, float sh, float dx, float dy, float dw, float dh) | | Image image => (image, [Float]) -> Canvas () |
+
+
 
