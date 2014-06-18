@@ -17,8 +17,8 @@ Here are the main `Canvas` monadic functions, in both JavaScript and Haskell.
 
 | Canvas Attributes    | Haskell Idiom              |
 |----------------------|----------------------------|
-| unsigned long **width**       |  (width,_) <- size |
-| unsigned long **height**      |  (_,height) <- size |
+|  **width** unsigned long    |  (width,_) <- size |
+|  **height** unsigned long   |  (_,height) <- size |
 
 Note that `size` always returns the same values; we do not support dynamic re-sizing.
 
@@ -26,11 +26,13 @@ Note that `size` always returns the same values; we do not support dynamic re-si
 
 | JavaScript              | Haskell Type       |
 |-------------------------|--------------------|
-| (..).width, (..).height | size
+| (..).width, (..).height | size :: Canvas (Float,Float) |
 | string **toDataURL**()  | () -> Canvas Text  |
 
 
 ### 2D Context
+
+##### Methods
 
 | JavaScript           | Haskell Type               |
 |----------------------|----------------------------|
@@ -38,6 +40,8 @@ Note that `size` always returns the same values; we do not support dynamic re-si
 | void **restore**()       |  () -> Canvas ()           |
 
 ### Transformation
+
+##### Methods
 
 | JavaScript           | Haskell Type               |
 |----------------------|----------------------------|
@@ -49,8 +53,124 @@ Note that `size` always returns the same values; we do not support dynamic re-si
 
 ### Image drawing
 
+##### Methods
+
+
 | JavaScript           | Haskell Type               |
 |----------------------|----------------------------|
 | void **drawImage**(Object image, float dx, float dy, [Optional] float dw, float dh) | Image image => (image, [Float]) -> Canvas () |
 | void **drawImage**(Object image, float sx, float sy, float sw, float sh, float dx, float dy, float dw, float dh) | Image image => (image, [Float]) -> Canvas () |
+
+### Compositing
+
+##### Attributes
+
+| JavaScript           | Haskell Type               |
+|----------------------|----------------------------|
+| **globalAlpha** float | Float -> Canvas ()        |
+| **globalCompositeOperation** string | Text -> Canvas () |
+
+
+#### Line styles
+
+
+##### Attributes
+
+| JavaScript           | Haskell Type               |
+|----------------------|----------------------------|
+| **lineWidth** | Float -> Canvas () |
+| **lineCap** | Text -> Canvas () |
+| **lineJoin** | Text -> Canvas () |
+| **miterLimit** | Float -> Canvas () |
+
+### Colors, styles and shadows
+
+##### Attributes
+
+| JavaScript           | Haskell Type               |
+|----------------------|----------------------------|
+| **strokeStyle** | Text -> Canvas () |
+| **fillStyle** | Text -> Canvas () |
+| **shadowOffsetX** | Float -> Canvas () |
+| **shadowOffsetY** | Float -> Canvas () |
+| **shadowBlur** | Float -> Canvas () |
+| **shadowColor** | Text -> Canvas () |
+| **createLinearGradient** | (Float, Float, Float, Float) -> Canvas CanvasGradient |
+| **createRadialGradient** | (Float, Float, Float, Float, Float, Float) -> Canvas CanvasGradient |
+| **createPattern** | (CanvasImage, Text) -> Canvas CanvasPattern |
+| **addColorStop** | (Float, Text) -> CanvasGradient -> Canvas () |
+
+### Paths
+
+##### Attributes
+
+| JavaScript           | Haskell Type               |
+|----------------------|----------------------------|
+| **beginPath** | () -> Canvas () |
+| **closePath** | () -> Canvas () |
+| **fill** | () -> Canvas () |
+| **stroke** | () -> Canvas () |
+| **clip** | () -> Canvas () |
+| **moveTo** | (Float, Float) -> Canvas () |
+| **lineTo** | (Float, Float) -> Canvas () |
+| **quadraticCurveTo** | (Float, Float, Float, Float) -> Canvas () |
+| **bezierCurveTo** | (Float, Float, Float, Float, Float, Float) -> Canvas () |
+| **arcTo** | (Float, Float, Float, Float, Float) -> Canvas () |
+| **arc** | (Float, Float, Float, Float, Float, Bool) -> Canvas () |
+| **rect** | (Float, Float, Float, Float) -> Canvas () |
+| **isPointInPath** | (Float, Float) -> Canvas Bool |
+
+### Text
+
+##### Attributes
+
+| JavaScript           | Haskell Type               |
+|----------------------|----------------------------|
+| **font** | Text -> Canvas () |
+| **textAlign** | Text -> Canvas () |
+| **textBaseline** | Text -> Canvas () |
+| **fillText** | (Text, Float, Float) -> Canvas () |
+| **strokeText** | (Text, Float, Float) -> Canvas () |
+| **measureText** | Text -> Canvas TextMetrics |
+
+###Rectangles
+
+##### Attributes
+
+| JavaScript           | Haskell Type               |
+|----------------------|----------------------------|
+| **clearRect** | (Float, Float, Float, Float) -> Canvas () |
+| **fillRect** | (Float, Float, Float, Float) -> Canvas () |
+| **strokeRect** | (Float, Float, Float, Float) -> Canvas () |
+
+### Pixel manipulation
+
+##### Attributes
+
+| JavaScript           | Haskell Type               |
+|----------------------|----------------------------|
+| **createImageData** | (Int, Int) -> ImageData |
+| **getImageData** | (Float, Float, Float, Float) -> Canvas ImageData |
+| **putImageData** | (ImageData, [Float]) -> Canvas () |
+
+### Extensions 
+
+| JavaScript           | Haskell Type               |
+|----------------------|----------------------------|
+| **newImage** | Text -> Canvas CanvasImage |newCanvas :: (Int, Int) -> Canvas CanvasContext
+| **newCanvas** | (Int, Int) -> Canvas CanvasContext |
+
+### Events
+
+| **trigger** | Event -> Canvas () |
+| **eventQueue** | Context -> EventQueue |
+| **wait** | Context -> IO Event |
+| **tryGet** | Context -> IO (Maybe Event) |
+| **flush** | Context -> IO [Event] |
+
+
+
+
+
+
 
