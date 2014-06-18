@@ -149,32 +149,54 @@ Note that **addColorStop** is in the `Canvas` monad, and takes `CanvasGradient` 
 
 | Context Method           | Haskell Type               |
 |----------------------|----------------------------|
-| **font** | Text -> Canvas () |
-| **textAlign** | Text -> Canvas () |
-| **textBaseline** | Text -> Canvas () |
-| **fillText** | (Text, Float, Float) -> Canvas () |
-| **strokeText** | (Text, Float, Float) -> Canvas () |
-| **measureText** | Text -> Canvas TextMetrics |
+| **font** string | Text -> Canvas () |
+| **textAlign** string | Text -> Canvas () |
+| **textBaseline** string | Text -> Canvas () |
+
+##### Methods
+
+| Context Method           | Haskell Type               |
+|----------------------|----------------------------|
+| **fillText**(string text, float x, float y,[Optional] float maxWidth)| (Text, Float, Float) -> Canvas () |
+| **strokeText**(string text, float x, float y,[Optional] float maxWidth) | (Text, Float, Float) -> Canvas () |
+| **measureText**(string text) | Text -> Canvas TextMetrics |
+
+| TextMetrics Attributes      | Haskell Type               |
+|----------------------|----------------------------|
+| **width** float | .. use pattern matching on TextMetrics .. |
+
 
 ###Rectangles
 
-##### Attributes
+##### Methods
 
 | Context Method           | Haskell Type               |
 |----------------------|----------------------------|
-| **clearRect** | (Float, Float, Float, Float) -> Canvas () |
-| **fillRect** | (Float, Float, Float, Float) -> Canvas () |
-| **strokeRect** | (Float, Float, Float, Float) -> Canvas () |
+| **clearRect**(float x, float y, float w, float h) | (Float, Float, Float, Float) -> Canvas () |
+| **fillRect**(float x, float y, float w, float h) | (Float, Float, Float, Float) -> Canvas () |
+| **strokeRect**(float x, float y, float w, float h) | (Float, Float, Float, Float) -> Canvas () |
 
 ### Pixel manipulation
 
-##### Attributes
+##### Methods
 
 | Context Method           | Haskell Type               |
 |----------------------|----------------------------|
-| **createImageData** | (Int, Int) -> ImageData |
-| **getImageData** | (Float, Float, Float, Float) -> Canvas ImageData |
-| **putImageData** | (ImageData, [Float]) -> Canvas () |
+| **createImageData**(float sw, float sh) | (Int, Int) -> ImageData |
+| **createImageData**(ImageData imagedata) | N/A |
+| **getImageData**(float sx, float sy, float sw, float sh) | (Float, Float, Float, Float) -> Canvas ImageData |
+| **putImageData**(ImageData imagedata,float dx, float dy,[Optional] float dirtyX, float dirtyY , float dirtyWidth, float dirtyHeight) | (ImageData, [Float]) -> Canvas () |
+
+Note that **createImageData** does *not* use the `Canvas` monad, because the `ImageData` lives on the Haskell side.
+
+
+| ImageData Attributes      | Haskell Type               |
+|----------------------|----------------------------|
+| **width** unsigned long  | .. use pattern matching on ImageData .. |
+| **height** unsigned long | .. use pattern matching on ImageData .. |
+| **data** CanvasPixelArray | .. use pattern matching on ImageData .. |
+
+    data ImageData = ImageData !Int !Int !(Vector Word8) deriving (Show, Eq, Ord)
 
 ### Extensions 
 
