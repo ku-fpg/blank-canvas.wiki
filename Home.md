@@ -10,9 +10,11 @@ That's it!
 
 ### Hackage
 
-### Blank Canvas Examples
+### Documentation
 
+ * [Hackage documentation](https://hackage.haskell.org/package/blank-canvas)
  * Examples
+ * http://www.html5canvastutorials.com/ transliterated in Haskell / blank-canvas
 
 ### Other Links
 
