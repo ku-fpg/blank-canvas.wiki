@@ -19,14 +19,14 @@ Here are the main `Canvas` monadic functions, in both JavaScript and Haskell.
 |----------------------|----------------------------|
 |  **width** unsigned long    |  (width,_) <- size |
 |  **height** unsigned long   |  (_,height) <- size |
+| (..).width, (..).height | size :: Canvas (Float,Float) |
 
 Note that `size` always returns the same values; we do not support dynamic re-sizing.
 
 ##### Methods
 
-| JavaScript              | Haskell Type       |
+| Canvas Method           | Haskell Type       |
 |-------------------------|--------------------|
-| (..).width, (..).height | size :: Canvas (Float,Float) |
 | string **toDataURL**()  | () -> Canvas Text  |
 
 
@@ -34,7 +34,7 @@ Note that `size` always returns the same values; we do not support dynamic re-si
 
 ##### Methods
 
-| JavaScript           | Haskell Type               |
+| Context Method           | Haskell Type               |
 |----------------------|----------------------------|
 | void **save**()          |  () -> Canvas ()           |
 | void **restore**()       |  () -> Canvas ()           |
@@ -43,7 +43,7 @@ Note that `size` always returns the same values; we do not support dynamic re-si
 
 ##### Methods
 
-| JavaScript           | Haskell Type               |
+| Context Method           | Haskell Type               |
 |----------------------|----------------------------|
 | void **scale**(float x,float y) | (Float, Float) -> Canvas () |
 | void **rotate**(float angle)						    | Float -> Canvas () |
@@ -56,7 +56,7 @@ Note that `size` always returns the same values; we do not support dynamic re-si
 ##### Methods
 
 
-| JavaScript           | Haskell Type               |
+| Context Method           | Haskell Type               |
 |----------------------|----------------------------|
 | void **drawImage**(Object image, float dx, float dy, [Optional] float dw, float dh) | Image image => (image, [Float]) -> Canvas () |
 | void **drawImage**(Object image, float sx, float sy, float sw, float sh, float dx, float dy, float dw, float dh) | Image image => (image, [Float]) -> Canvas () |
@@ -65,7 +65,7 @@ Note that `size` always returns the same values; we do not support dynamic re-si
 
 ##### Attributes
 
-| JavaScript           | Haskell Type               |
+| Context Attribute          | Haskell Type               |
 |----------------------|----------------------------|
 | **globalAlpha** float | Float -> Canvas ()        |
 | **globalCompositeOperation** string | Text -> Canvas () |
@@ -76,25 +76,41 @@ Note that `size` always returns the same values; we do not support dynamic re-si
 
 ##### Attributes
 
-| JavaScript           | Haskell Type               |
-|----------------------|----------------------------|
-| **lineWidth** | Float -> Canvas () |
-| **lineCap** | Text -> Canvas () |
-| **lineJoin** | Text -> Canvas () |
-| **miterLimit** | Float -> Canvas () |
+| Context Attribute          | Haskell Type              |
+|-----------------------|---------------------------|
+| **lineWidth** float   | Float -> Canvas ()	    |
+| **lineCap** string    | Text -> Canvas ()         |
+| **lineJoin** string   | Text -> Canvas ()         |
+| **miterLimit**  float | Float -> Canvas ()        |
 
 ### Colors, styles and shadows
 
 ##### Attributes
 
-| JavaScript           | Haskell Type               |
+| Context Attribute        | Haskell Type               |
 |----------------------|----------------------------|
-| **strokeStyle** | Text -> Canvas () |
-| **fillStyle** | Text -> Canvas () |
-| **shadowOffsetX** | Float -> Canvas () |
-| **shadowOffsetY** | Float -> Canvas () |
-| **shadowBlur** | Float -> Canvas () |
-| **shadowColor** | Text -> Canvas () |
+| **strokeStyle** any  | Text -> Canvas () |
+| **fillStyle** any | Text -> Canvas () |
+| **shadowOffsetX** float | Float -> Canvas () |
+| **shadowOffsetY** float | Float -> Canvas () |
+| **shadowBlur** float | Float -> Canvas () |
+| **shadowColor** string | Text -> Canvas () |
+
+We also support an overloaded **strokeStyle** and **fillStyle**.
+
+    import qualified Graphics.Blank.Style as Style
+
+| Context Attribute        | Haskell Type               |
+|----------------------|----------------------------|
+| **strokeStyle** any  | Style style => style -> Canvas () |
+| **fillStyle** any    | Style style => style -> Canvas () |
+
+The reason these generalized versions are not exported by default is that they clash with the overloaded strings used by `Text`.
+
+##### Methods
+
+| Context Method           | Haskell Type               |
+|----------------------|----------------------------|
 | **createLinearGradient** | (Float, Float, Float, Float) -> Canvas CanvasGradient |
 | **createRadialGradient** | (Float, Float, Float, Float, Float, Float) -> Canvas CanvasGradient |
 | **createPattern** | (CanvasImage, Text) -> Canvas CanvasPattern |
@@ -104,7 +120,7 @@ Note that `size` always returns the same values; we do not support dynamic re-si
 
 ##### Attributes
 
-| JavaScript           | Haskell Type               |
+| Context Method           | Haskell Type               |
 |----------------------|----------------------------|
 | **beginPath** | () -> Canvas () |
 | **closePath** | () -> Canvas () |
@@ -124,7 +140,7 @@ Note that `size` always returns the same values; we do not support dynamic re-si
 
 ##### Attributes
 
-| JavaScript           | Haskell Type               |
+| Context Method           | Haskell Type               |
 |----------------------|----------------------------|
 | **font** | Text -> Canvas () |
 | **textAlign** | Text -> Canvas () |
@@ -137,7 +153,7 @@ Note that `size` always returns the same values; we do not support dynamic re-si
 
 ##### Attributes
 
-| JavaScript           | Haskell Type               |
+| Context Method           | Haskell Type               |
 |----------------------|----------------------------|
 | **clearRect** | (Float, Float, Float, Float) -> Canvas () |
 | **fillRect** | (Float, Float, Float, Float) -> Canvas () |
@@ -147,7 +163,7 @@ Note that `size` always returns the same values; we do not support dynamic re-si
 
 ##### Attributes
 
-| JavaScript           | Haskell Type               |
+| Context Method           | Haskell Type               |
 |----------------------|----------------------------|
 | **createImageData** | (Int, Int) -> ImageData |
 | **getImageData** | (Float, Float, Float, Float) -> Canvas ImageData |
@@ -155,7 +171,7 @@ Note that `size` always returns the same values; we do not support dynamic re-si
 
 ### Extensions 
 
-| JavaScript           | Haskell Type               |
+| Context Method           | Haskell Type               |
 |----------------------|----------------------------|
 | **newImage** | Text -> Canvas CanvasImage |newCanvas :: (Int, Int) -> Canvas CanvasContext
 | **newCanvas** | (Int, Int) -> Canvas CanvasContext |
