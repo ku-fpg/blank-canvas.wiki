@@ -89,14 +89,14 @@ Note that `size` always returns the same values; we do not support dynamic re-si
 
 | Context Attribute        | Haskell Type               |
 |----------------------|----------------------------|
-| **strokeStyle** any  | Text -> Canvas () |
-| **fillStyle** any | Text -> Canvas () |
+| (*)**strokeStyle** any  | Text -> Canvas () |
+| (*)**fillStyle** any | Text -> Canvas () |
 | **shadowOffsetX** float | Float -> Canvas () |
 | **shadowOffsetY** float | Float -> Canvas () |
 | **shadowBlur** float | Float -> Canvas () |
 | **shadowColor** string | Text -> Canvas () |
 
-We also support an overloaded **strokeStyle** and **fillStyle**.
+(*) We also support an overloaded **strokeStyle** and **fillStyle**.
 
     import qualified Graphics.Blank.Style as Style
 
