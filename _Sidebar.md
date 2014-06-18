@@ -3,5 +3,5 @@
 ##### [[Installation]]
 ##### [[API]] 
 ##### [[Canvas Examples]]
-
+##### [[FAQ]]
 
