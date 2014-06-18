@@ -9,7 +9,7 @@ or the [Mozilla Canvas tutorial](https://developer.mozilla.org/en-US/docs/Web/Gu
 
 The `Canvas` monad forms a JavaScript/Canvas DSL, and we, where possible, stick to the JavaScript idioms. So a method call with no arguments takes a unit, a method call that takes 3 JavaScript numbers will take a 3-tuple of Floats, etc. When there is a var-args JavaScript function, we use lists, as needed (it turns out that all var-args functions take a variable number of JavaScript numbers.)
 
-Here are the main `Canvas` monadic functions, in both JavaScript and Haskell.
+Specifically, here are the main `Canvas` monadic functions, in both JavaScript and Haskell.
 
 ### Canvas element
 
@@ -202,17 +202,8 @@ Note that **createImageData** does *not* use the `Canvas` monad, because the `Im
 
 | Context Method           | Haskell Type               |
 |----------------------|----------------------------|
-| **newImage** | Text -> Canvas CanvasImage |newCanvas :: (Int, Int) -> Canvas CanvasContext
-| **newCanvas** | (Int, Int) -> Canvas CanvasContext |
-
-### Events
-
-| **trigger** | Event -> Canvas () |
-| **eventQueue** | Context -> EventQueue |
-| **wait** | Context -> IO Event |
-| **tryGet** | Context -> IO (Maybe Event) |
-| **flush** | Context -> IO [Event] |
-
+| **new Image**() | Text -> Canvas CanvasImage |newCanvas :: (Int, Int) -> Canvas CanvasImage |
+| **document.createElement('canvas');** | (Int, Int) -> Canvas CanvasContext |
 
 
 
