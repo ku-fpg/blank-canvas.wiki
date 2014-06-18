@@ -32,8 +32,8 @@ tutorial = ["Line", "Line_Width", "Line_Color", "Line_Cap"]
 
 main = shakeArgs shakeOptions $ do
     want ["images/" ++ nm ++ ".gif" | nm <- movies]
-    want ["images/" ++ nm ++ ".png" | nm <- examples]
-    want ["images/" ++ nm ++ ".png" | nm <- tutorial]
+    want ["images/" ++ nm ++ ".png" | nm <- examples ++ tutorial]
+    want ["examples/" ++ nm ++ ".hs" | nm <- movies ++ examples ++ tutorial]
 
     ["images/*.png", "images/*.gif"] |*> \out -> do
         let nm = takeBaseName out
@@ -44,7 +44,7 @@ main = shakeArgs shakeOptions $ do
 
         need [ (map (\ c -> if c == '_' then '-' else c) nm) ++ ".md" ]
         let haskell_file = nm ++ ".hs"
-        need [ haskell_file ]        
+        need [ haskell_file, "examples/" ++ haskell_file ]        
 --        liftIO $ print nm
 
         txt <- readFile' haskell_file
@@ -77,7 +77,22 @@ main = shakeArgs shakeOptions $ do
         v <- liftIO $ waitForProcess ghc
         return ()
 
+    "examples/*.hs" *> \ out -> do
+        liftIO $ print out
+        let haskell_file = takeFileName out
 
+        txt <- readFile' haskell_file
+
+        let new = reverse
+                $ dropWhile (all isSpace)
+                $ reverse
+                [ ln 
+                | ln <- lines txt 
+                , not ("wiki $" `isInfixOf` ln)         -- remove the wiki stuff
+                , not ("import Wiki" `isPrefixOf` ln)
+                ]
+
+        writeFileChanged out (unlines $ map (untabify 0) new)
 
     "*.md" *> \ out -> do
         b <- Shake.doesFileExist out
@@ -103,23 +118,13 @@ main = shakeArgs shakeOptions $ do
 
         let haskell_file = map (\ c -> if c == '-' then '_' else c) $ replaceExtension out ".hs"
 
-        txt <- readFile' haskell_file
---        liftIO $ print txt
+        txt <- readFile' $ "examples/" ++ haskell_file 
 
-        let prog = reverse
-                $ dropWhile (all isSpace)
-                $ reverse
-                [ ln 
-                | ln <- lines txt 
-                , not ("wiki $" `isInfixOf` ln)         -- remove the wiki stuff
-                , not ("import Wiki" `isPrefixOf` ln)
-                ]
-                               
         let new = unlines $
                        [ t | t <- textToKeep 
                        ] ++
                        ["````Haskell"] ++
-                       map (untabify 0) prog  ++
+                       lines txt ++
                        ["````"]
 
 --        liftIO $ putStrLn new

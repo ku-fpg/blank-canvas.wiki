@@ -1,0 +1,13 @@
+{-# LANGUAGE OverloadedStrings #-}
+module Main where
+
+import Graphics.Blank
+import qualified Data.Text as Text
+import qualified Data.Text.IO as Text.IO
+
+
+main = blankCanvas 3000 $ \ context -> do
+    url <- Text.IO.readFile "dataURL.txt"
+    send context $ do
+           img <- newImage url
+           drawImage (img,[0,0])
