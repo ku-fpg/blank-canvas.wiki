@@ -6,7 +6,7 @@
 
     cabal install blank-canvas
 
-That's it! If you want the examples,
+That's it! If you want the examples, the install them as well
 
     cabal install blank-canvas-examples
 
