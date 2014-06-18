@@ -1,0 +1,47 @@
+[[images/Key_Read.gif]]
+
+````Haskell
+{-# LANGUAGE OverloadedStrings #-}
+module Main where
+
+import Graphics.Blank
+import Debug.Trace
+import Control.Concurrent
+import Data.List (nub)
+import qualified Data.Text as Text
+import Data.Monoid((<>))
+
+data State = State
+             { keys :: [Int]    -- key *codes* for pressed keys
+             , step :: Int
+             }
+     deriving Show
+
+main = blankCanvas 3000 { events = ["keyup","keydown"] } $ \ context -> loop context (State [] 0)
+
+loop context state = do
+        send context $ do
+                (width,height) <- size
+                clearRect (0,0,width,height)
+                lineWidth 1
+                strokeStyle "red"
+                font "30pt Calibri"
+                fillText("Keys currently pressed: " <> Text.pack (show (keys state)),10,50)
+                fillText("Counter: " <> Text.pack (show (step state)),10,150)
+
+        control context state
+
+control context state = do
+               return ()
+        event <- wait context
+        print event
+        let down_keys = case (eType event,eWhich event) of
+                          ("keydown",Just c) -> [c]
+                          _ -> []
+        let up_keys = case (eType event,eWhich event) of
+                          ("keyup",Just c) -> [c]
+                          _ -> []
+        let current_keys = [ k | k <- nub (keys state ++ down_keys), not (k `elem` up_keys) ]
+        let state' = state { step = step state + 1, keys = current_keys }
+        loop context state'
+````

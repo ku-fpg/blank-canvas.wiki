@@ -111,3 +111,7 @@ counter p k = do
 	    writeTVar count $! v + 1
 	    return v
     if p n then k n else return ()
+
+
+ev :: Context -> Text -> Int -> IO ()
+ev context t c = send context $ trigger $ Event { eMetaKey = False, ePageXY = Nothing, eType = t, eWhich = Just c }
