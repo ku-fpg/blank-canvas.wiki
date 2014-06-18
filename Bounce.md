@@ -1,3 +1,5 @@
+[[images/Bounce.gif]]
+
 ````Haskell
 {-# LANGUAGE OverloadedStrings #-}
 module Main where
