@@ -1,3 +1,5 @@
+[[images/Get_Image_Data_URL.png]]
+
 ````Haskell
 {-# LANGUAGE OverloadedStrings #-}
 module Main where
