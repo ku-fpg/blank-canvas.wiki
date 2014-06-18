@@ -24,6 +24,5 @@ main = blankCanvas 3000 $ \ context -> do
         strokeStyle "blue";
         stroke();
 
-
-    wiki $ snapShot context "images/Shape_Fill.png"
+    wiki $ snapShot context "images/Color_Fill.png"
     wiki $ close context

@@ -1,7 +1,3 @@
-&laquo;[html5canvastutorials version](http://www.html5canvastutorials.com/tutorials/)&raquo;
-
-[[images/Shape_Fill.png]]
-
 ````Haskell
 {-# LANGUAGE OverloadedStrings #-}
 module Main where
