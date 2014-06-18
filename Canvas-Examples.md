@@ -1,4 +1,4 @@
-This part of the tutorial follows the [HTML5 tutorials](http://www.html5canvastutorials.com/), with kind permission of Eric Rowell. The examples from Eric's tutorial have been transliterated into Haskell, and links to the original tutorial are provided.
+This part of the tutorial follows the [HTML5 tutorials](http://www.html5canvastutorials.com/), with kind permission of Eric Rowell. The examples from Eric's tutorial have been transliterated into Haskell.
 
 ### Lines
  * [[Line]] 
