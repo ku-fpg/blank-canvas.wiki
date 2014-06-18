@@ -2,21 +2,51 @@ This part of the tutorial follows the [HTML5 tutorials](http://www.html5canvastu
 
 ### Lines
  * [[Line]] 
+ * [[Line Width]]
+ * [[Line Color]]
+ * [[Line Cap]]
 
 ### Curves
+ * [[Arc]]
+ * [[Quadratic Curve]]
+ * [[Bezier Curve]]
 
 ### Paths
+ * [[Path]]
+ * [[Line Join]]
+ * [[Rounded Corners]]
 
 ### Shapes
+ * [[Custom Shape]]
+ * [[Rectangle]]
+ * [[Circle]]
+ * [[Semicircle]]
 
 ### Fill Style
+ * [[Color Fill]]
+ * [[Linear Gradient]]
+ * [[Radial Gradient]]
+ * [[Pattern]]
 
 ### Images
+ * [[Draw Image]]
+ * [[Image Size]]
+ * [[Image Crop]]
+ * [[Image Loader]]
 
 ### Text
+ * [[Font Size and Style]]
+ * [[Text Color]]
+ * [[Text Stroke]]
+ * [[Text Align]]
+ * [[Text Baseline]]
+ * [[Text Metrics]]
+ * [[Text Wrap]]
 
 ### Transformations
 
 ### Composites
 
 ### Image Data & URLs
+
+
