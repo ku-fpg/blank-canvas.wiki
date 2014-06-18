@@ -31,7 +31,6 @@ loop context state = do
 
 control context state = do
 	wiki $ counter (\ _ -> True) $ \ n -> do
- 	       return ()
 	       file <- wiki $ anim_png "Key_Read"
   	       wiki $ snapShot context $ file
 	       wiki $ whenM (n == 1) $ ev context "keydown" 90

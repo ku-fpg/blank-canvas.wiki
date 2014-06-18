@@ -32,7 +32,6 @@ loop context state = do
         control context state
 
 control context state = do
-               return ()
         event <- wait context
         print event
         let down_keys = case (eType event,eWhich event) of
