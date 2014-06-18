@@ -33,7 +33,7 @@ For more details about this example, see [[Red Line]].
 | [[Installation]] | How to install blank-canvas |
 | [Hackage](https://hackage.haskell.org/package/blank-canvas) | Current release is 0.4.0 |
 | [[API]] | Discussion of API, compared with the original JavaScript API |
-| [[Canvas Tutorial]] | Transliterated from http://www.html5canvastutorials.com/ into Haskell and blank-canvas, with kind permission of Eric Rowell, author of the JavaScript HTML5 Canvas Tutorial. |
+| [[Canvas Examples]] | Transliterated from http://www.html5canvastutorials.com/ into Haskell and blank-canvas, with kind permission of Eric Rowell, author of the JavaScript HTML5 Canvas Tutorial. |
 
 #### Other Links
 
