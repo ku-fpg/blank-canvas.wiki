@@ -39,3 +39,9 @@ For more details about this example, see [[Red Line]].
 
  * http://www.html5canvastutorials.com/
  * http://www.webcodeapp.com/
+
+### Credits
+
+Thank you to Eric Rowell, for allowing blank-canvas to base our Canvas examples on his JavaScript Canvas examples.
+
+The "Haskell" picture is taken by [Mandy Lackey](https://www.flickr.com/photos/mandaloo/), from link <http://www.flickr.com/photos/77649176@N00/3776224595/>. This picture allows sharing, under the [creative commons license](https://creativecommons.org/licenses/by-nc-sa/2.0/).
