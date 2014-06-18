@@ -1,6 +1,6 @@
 &laquo;[html5canvastutorials version](http://www.html5canvastutorials.com/tutorials/)&raquo;
 
-[[images/Image.png]]
+[[images/Draw_Image.png]]
 
 ````Haskell
 {-# LANGUAGE OverloadedStrings #-}
