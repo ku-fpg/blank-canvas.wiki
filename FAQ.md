@@ -8,7 +8,13 @@ Because we might support dynamic resizing, through a "resize" event, in the futu
 
 ### How do I stop others from logging onto my blank-canvas application?
 
-By default, blank-canvas only accepts traffic from the local machine. Further, you can see up a password-based authentication, using `{ pass = "<PASSWORD>" }`. The domain is blank-canvas.
+By default, blank-canvas only accepts traffic from the local machine.
+
+Further, you can set up a password-based authentication, using the **middleware** option,
+and the authentication in `module Network.Wai.Middleware.HttpAuth`, in the **wai-extra** package,
+<http://hackage.haskell.org/package/wai-extra>.
+
+
 
 
 
