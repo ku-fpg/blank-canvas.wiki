@@ -3,5 +3,5 @@
 | [[Examples]]  |
 | [[Installation]] |
 | [[API]] |
-| [[Canvas Tutorial]] |
+| [[Canvas Examples]] |
 
