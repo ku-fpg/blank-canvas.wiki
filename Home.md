@@ -1,8 +1,8 @@
-## Background
+### Background
 
 **blank-canvas** is a Haskell binding to the complete HTML5 Canvas API. blank-canvas allows Haskell users to written, in Haskell, interactive images onto their web browsers. blank-canvas gives the users a single full-window canvas, and provides many well-documented functions for rendering images.
 
-## Installation
+### Installation
 
     cabal install blank-canvas
 
@@ -13,11 +13,10 @@ That's it!
 | Link  | Notes |
 |-------|-------|
 | [Hackage documentation](https://hackage.haskell.org/package/blank-canvas) | Current release is 0.4.0 |
-| Haskell [[HTML5 Canvas Tutorial]] | Transliterated from http://www.html5canvastutorials.com/ into Haskell and blank-canvas. |
+| Haskell [[HTML5 Canvas Tutorial]] | Transliterated from http://www.html5canvastutorials.com/ into Haskell and blank-canvas, with kind permission of Eric Rowell. |
 | [[Blank Canvas Examples]] | Various complete examples of using blank-canvas |
 
-
-### Other Links
+#### Other Links
 
  * http://www.html5canvastutorials.com/
  * http://www.webcodeapp.com/
