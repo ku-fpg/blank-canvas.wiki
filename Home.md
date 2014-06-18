@@ -25,23 +25,12 @@ Running this program, and going to http://localhost:3000/ gives
 
 For more details about this example, see [[Red Line]].
 
-### Installation
-
-    cabal install blank-canvas
-
-That's it! 
-
-If you want the examples, the install them as well
-
-    cabal install blank-canvas-examples
-
-We recommend downloading the blank-canvas-examples repo and building by hand (or from this github repo), simply because you then have the source to start experimenting with.
-
 ### Documentation
 
 | Link  | Notes |
 |-------|-------|
 | [[Examples]] | Various complete examples of using blank-canvas |
+| [[Installation]] | How to install blank-canvas |
 | [Hackage](https://hackage.haskell.org/package/blank-canvas) | Current release is 0.4.0 |
 | [[API]] | Discussion of API, compared with the original JavaScript API |
 | [[Canvas Tutorial]] | Transliterated from http://www.html5canvastutorials.com/ into Haskell and blank-canvas, with kind permission of Eric Rowell, author of the JavaScript HTML5 Canvas Tutorial. |
