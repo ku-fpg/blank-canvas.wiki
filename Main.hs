@@ -1,5 +1,8 @@
 -- Shake Generator for wiki pages
 
+import Development.Shake hiding (doesFileExist)
+import qualified Development.Shake as Shake
+import qualified Development.Shake.Command as Command
 import Development.Shake.FilePath
 import System.Process
 import System.Directory (removeFile)
@@ -11,6 +14,108 @@ import Control.Concurrent
 import Data.Char
 import System.Directory
 
+movies = ["Rotating_Square","Tic_Tac_Toe"]
+
+examples = ["Red_Line","Favicon"]
+
+tutorial = ["Line", "Line_Width", "Line_Color", "Line_Cap"] 
+
+main = shakeArgs shakeOptions $ do
+    want ["images/" ++ nm ++ ".gif" | nm <- movies]
+--    want ["images/" ++ nm ++ ".png" | nm <- exaamples]
+--    want ["images/" ++ nm ++ ".png" | nm <- tutorial]
+
+    ["images/*.png", "images/*.gif"] |*> \out -> do
+        let nm = takeBaseName out
+
+        liftIO $ createDirectoryIfMissing False "tmp"
+        liftIO $ removeFiles "tmp" [nm ++ "*.png"]
+        liftIO $ createDirectoryIfMissing False "tmp"
+
+        need [ (map (\ c -> if c == '_' then '-' else c) nm) ++ ".md" ]
+        let haskell_file = nm ++ ".hs"
+        need [ haskell_file ]        
+--        liftIO $ print nm
+
+        txt <- readFile' haskell_file
+
+        let (w,h) = head $
+              [ case words ln of
+                 [_,_,_,n] -> read n
+                 _ -> (512,384)
+              | ln <- lines txt 
+              , "import Wiki" `isPrefixOf` ln
+              ] ++ [(512,384)]
+
+
+        (_,_,_,ghc) <- liftIO $ 
+                      createProcess (proc "ghc" ["-ignore-dot-ghci","-x","hs"
+                                                ,"-e",":set prog " ++ show haskell_file
+                                                ,"-e",":main []"
+                                                ,haskell_file
+                                                ])
+
+
+         -- wait a second, for things to start
+        liftIO $ threadDelay (1 * 1000 * 1000)
+
+        command_ [] "/usr/bin/open" 
+                               ["-a"
+                               ,"/Applications/Google Chrome.app"
+                               ,"http://localhost:3000/?height=" ++ show h ++ "&width=" ++ show w]
+         -- wait for haskell program to stop
+        v <- liftIO $ waitForProcess ghc
+        return ()
+
+
+
+    "*.md" *> \ out -> do
+        b <- Shake.doesFileExist out
+--        liftIO $ print b
+        txts <- liftIO $ if b then do
+                        h <- openFile out ReadMode
+                        let loop = do
+                       	     b <- hIsEOF h 
+                	     if b
+                	     then return []
+                	     else do
+                    	   	ln <- hGetLine h
+                		lns <- loop
+                		return (ln : lns)
+                        txts <- loop 
+                        hClose h
+                        return txts
+                else return []         
+--        liftIO $ print txts
+
+        let p = not . (code_header `isPrefixOf`)
+        let textToKeep = takeWhile p txts
+
+        let haskell_file = map (\ c -> if c == '-' then '_' else c) $ replaceExtension out ".hs"
+
+        txt <- readFile' haskell_file
+--        liftIO $ print txt
+
+        let prog = reverse
+                $ dropWhile (all isSpace)
+                $ reverse
+                [ ln 
+                | ln <- lines txt 
+                , not ("wiki $" `isInfixOf` ln)         -- remove the wiki stuff
+                , not ("import Wiki" `isPrefixOf` ln)
+                ]
+                               
+        let new = unlines $
+                       textToKeep ++
+                       ["````Haskell"] ++
+                       map (untabify 0) prog  ++
+                       ["````"]
+
+--        liftIO $ putStrLn new
+
+        writeFileChanged out new
+
+{-
 examples = -- ["Red-Line.md","Rotating-Square.md","Tic-Tac-Toe.md","Favicon.md"] ++
        {-["Line.md"
 	 ,"Line-Width.md"
@@ -48,9 +153,10 @@ examples = -- ["Red-Line.md","Rotating-Square.md","Tic-Tac-Toe.md","Favicon.md"]
 	 ,"Global-Composite-Operations.md"
 	 ,"Get-Image-Data-URL.md"
 	 ]
-
-main :: IO ()
-main = do
+-}
+{-
+main' :: IO ()
+main' = do
         args <- getArgs
         main2 args
 
@@ -59,7 +165,6 @@ main2 :: [String] -> IO ()
 main2 [] = sequence_ [ update file | file <- examples ]
 main2 names = sequence_ [ update file | file <- names ]
 
-code_header = "````Haskell"
 
 update :: String -> IO ()
 update fileName = do
@@ -145,10 +250,11 @@ update fileName = do
         putStrLn ("[Done]")
 
         -- open(location, '_self').close();
-
+-}
 
 untabify n [] = []
 untabify n (c:cs) | c == '\t' = let t = 8 - n `mod` 8 in take t (cycle " ") ++ untabify (n + t) cs
                   | otherwise = c : untabify (n + 1) cs 
 
  
+code_header = "````Haskell"
