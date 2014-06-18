@@ -1,7 +1,7 @@
-| [[Home]]      |
-|---------------|
-| [[Examples]]  |
-| [[Installation]] |
-| [[API]] |
-| [[Canvas Examples]] |
+#### [[Home]]    
+##### [[Examples]] 
+##### [[Installation]]
+##### [[API]] 
+##### [[Canvas Examples]]
+
 
