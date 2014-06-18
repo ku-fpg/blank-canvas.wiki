@@ -54,9 +54,6 @@ go context = do
                      ]
              threadDelay (20 * 1000)                       
 
-             -- 
-
-                  print n
 
              es <- flush context
              if (null es) then return () else print es
@@ -64,10 +61,6 @@ go context = do
              let newBalls = [ ((x,y),0,head cols) 
                             | Just (x,y) <- map ePageXY es
                             ]
-                      
-
-
-
 
              loop (map bounce $ map moveBall $ balls ++ newBalls, tail cols)
 

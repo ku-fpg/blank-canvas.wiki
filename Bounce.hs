@@ -53,14 +53,11 @@ go context = do
                      ]
              threadDelay (20 * 1000)	                   
 
-	     -- 
-
              wiki $ counter (\ _ -> True) $ \ n -> do
 	          file <- wiki $ anim_png "Bounce"
 	     	  wiki $ forkIO $ when (n `mod` 43 == 0) $ send context $ trigger $ Event { eMetaKey = False, ePageXY = return(fromIntegral (100 + length balls * 45),20), eType = "mousedown", eWhich = Nothing}
 		  wiki $ when (n `mod` 3 == 0) $ snapShot context $ file
                   wiki $ when (n >= 400) $ do { build_anim "Bounce" 7; close context }
-		  print n
 
              es <- flush context
              if (null es) then return () else print es
@@ -68,10 +65,6 @@ go context = do
              let newBalls = [ ((x,y),0,head cols) 
                             | Just (x,y) <- map ePageXY es
                             ]
-                      
-
-
-
 
              loop (map bounce $ map moveBall $ balls ++ newBalls, tail cols)
 
