@@ -14,7 +14,8 @@ import Control.Concurrent
 import Data.Char
 import System.Directory
 
-movies = ["Rotating_Square","Tic_Tac_Toe"]
+movies = ["Rotating_Square","Tic_Tac_Toe","Bounce"]
+-- Key_read, Square
 
 examples = ["Red_Line","Favicon"]
 

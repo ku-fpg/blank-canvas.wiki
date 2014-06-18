@@ -18,6 +18,8 @@ import qualified Data.Text as Text
 import Control.Concurrent
 import System.Posix.Process	
 import System.Process
+import Control.Concurrent.STM
+import System.IO.Unsafe
 
 snapShot :: Context -> FilePath -> IO ()
 snapShot context fileName = do
@@ -73,6 +75,7 @@ wiki = id
 
 close :: Context -> IO ()
 close context = do
+        print "dieing"
         p <- getProcessID 
         callProcess "kill" [show p]
 --        send context $ eval "open(location, '_self').close()"
@@ -94,3 +97,17 @@ build_anim :: String -> Int -> IO ()
 build_anim nm pz = do
        callCommand $ "convert -delay " ++ show pz ++ " -loop 0 -dispose background tmp/" ++ nm ++ "_*.png images/" ++ nm ++ ".gif"
        return ()
+
+
+
+{-# NOINLINE count #-}
+count :: TVar Int
+count = unsafePerformIO $ newTVarIO 1
+
+counter :: (Int -> Bool) -> (Int -> IO ()) -> IO ()
+counter p k = do
+    n <- atomically $ do
+       	    v <- readTVar count
+	    writeTVar count $! v + 1
+	    return v
+    if p n then k n else return ()
