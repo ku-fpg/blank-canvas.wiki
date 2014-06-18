@@ -7,11 +7,12 @@
 module Main where
 
 import Graphics.Blank
+import qualified Graphics.Blank.Style as Style
 
-main = blankCanvas 3000 $ \ context -> do
+main = blankCanvas 3000 { static = ["images/Haskell.jpg"] } $ \ context -> do
     send context $ do
         (width,height) <- size
-        imageObj <- newImage "/images/fan.jpg"
+        imageObj <- newImage "/images/Haskell.jpg"
         pattern <- createPattern (imageObj,"repeat")
         rect(0, 0, width, height);
         Style.fillStyle pattern;

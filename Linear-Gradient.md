@@ -7,6 +7,7 @@
 module Main where
 
 import Graphics.Blank
+import qualified Graphics.Blank.Style as Style
 
 main = blankCanvas 3000 $ \ context -> do
     send context $ do

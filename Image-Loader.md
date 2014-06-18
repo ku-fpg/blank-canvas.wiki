@@ -8,7 +8,7 @@ module Main where
 
 import Graphics.Blank
 
-main = blankCanvas 3000 { static=["images/Haskell.jpg"] } $ \ context -> do
+main = blankCanvas 3000 { static= ["images/Haskell.jpg"] } $ \ context -> do
     send context $ do
         img1 <- newImage "/images/Haskell.jpg"
         img2 <- newImage "/images/Haskell.jpg"
