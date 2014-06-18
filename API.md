@@ -113,10 +113,15 @@ The reason these generalized versions are not exported by default is that they c
 
 | Context Method           | Haskell Type               |
 |----------------------|----------------------------|
-| **createLinearGradient** | (Float, Float, Float, Float) -> Canvas CanvasGradient |
-| **createRadialGradient** | (Float, Float, Float, Float, Float, Float) -> Canvas CanvasGradient |
-| **createPattern** | (CanvasImage, Text) -> Canvas CanvasPattern |
-| **addColorStop** | (Float, Text) -> CanvasGradient -> Canvas () |
+| **createLinearGradient**(float x0, float y0, float x1, float y1) | (Float, Float, Float, Float) -> Canvas CanvasGradient |
+| **createRadialGradient**(float x0, float y0, float r0, float x1, float y1, float r1) | (Float, Float, Float, Float, Float, Float) -> Canvas CanvasGradient |
+| **createPattern**(Object image, string repetition) | (CanvasImage, Text) -> Canvas CanvasPattern |
+
+| CanvasGradient Method           | Haskell Type               |
+|----------------------|----------------------------|
+| **addColorStop**(float offset, string color) | (Float, Text) -> CanvasGradient -> Canvas () |
+
+Note that **addColorStop** is in the `Canvas` monad, and takes `CanvasGradient` as its argument.
 
 ### Paths
 
