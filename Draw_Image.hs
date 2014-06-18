@@ -10,5 +10,5 @@ main = blankCanvas 3000 { static = ["images/Haskell.jpg"] } $ \ context -> do
         drawImage(img,[69,50])
 
 
-    wiki $ snapShot context "images/Image.png"
+    wiki $ snapShot context "images/Draw_Image.png"
     wiki $ close context

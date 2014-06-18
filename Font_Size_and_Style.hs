@@ -10,5 +10,5 @@ main = blankCanvas 3000 $ \ context -> do
         fillText("Hello World!", 150, 100)
 
 
-    wiki $ snapShot context "images/Text_Font_and_Size.png"
+    wiki $ snapShot context "images/Font_Size_and_Style.png"
     wiki $ close context
