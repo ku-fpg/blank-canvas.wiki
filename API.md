@@ -11,8 +11,20 @@ The `Canvas` monad forms a JavaScript/Canvas DSL, and we, where possible, stick 
 
 Here are the main `Canvas` monadic functions, in both JavaScript and Haskell.
 
+### 2D Context
+
 | JavaScript           | Haskell Type               |
 |----------------------|----------------------------|
 | void save( )         |  () -> Canvas ()           |
 | void restore( )      |  () -> Canvas ()           |
+
+### Transformation
+
+| JavaScript           | Haskell Type               |
+|----------------------|----------------------------|
+| void scale :: (Float, Float) | (Float, Float) -> Canvas () |
+| void rotate(Float)                | Float -> Canvas () |
+| void translate :: (Float, Float)  | (Float, Float) -> Canvas () |
+| void transform :: (Float, Float, Float, Float, Float, Float) | (Float, Float, Float, Float, Float, Float)-> Canvas () |
+| void setTransform (Float, Float, Float, Float, Float, Float) | -> (Float, Float, Float, Float, Float, Float) Canvas () |
 
