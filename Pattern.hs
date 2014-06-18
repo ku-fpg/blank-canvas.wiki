@@ -1,0 +1,18 @@
+{-# LANGUAGE OverloadedStrings #-}
+module Main where
+
+import Graphics.Blank
+import Wiki -- (578,200)
+
+main = blankCanvas 3000 $ \ context -> do
+    send context $ do
+        (width,height) <- size
+        imageObj <- newImage "/images/fan.jpg"
+        pattern <- createPattern (imageObj,"repeat")
+        rect(0, 0, width, height);
+        Style.fillStyle pattern;
+        fill();
+
+
+    wiki $ snapShot context "images/Pattern.png"
+    wiki $ close context

@@ -11,7 +11,43 @@ import Control.Concurrent
 import Data.Char
 import System.Directory
 
-examples = ["Red-Line.md","Rotating-Square.md","Tic-Tac-Toe.md","Favicon.md"]
+examples = -- ["Red-Line.md","Rotating-Square.md","Tic-Tac-Toe.md","Favicon.md"] ++
+       {-["Line.md"
+	 ,"Line-Width.md"
+	 ,"Line-Color.md"
+	 ,"Line-Cap.md"
+	 ,"Arc.md"
+	 ,"Quadratic-Curve.md"
+	 ,"Bezier-Curve.md"
+	 ,"Path.md"
+	 ,"Line-Join.md"
+	 ,"Rounded-Corners.md"
+	 ,"Custom-Shape.md"
+	 ,"Rectangle.md"
+	 ,"Circle.md"
+	 ,"Semicircle.md"
+	 ,"Shape-Fill.md"
+	 ,"Linear-Gradient.md"
+	 ,"Radial-Gradient.md"
+	 ,"Pattern.md"
+	 ,"Image.md"
+	 ,"Image-Size.md"
+	 ,"Image-Crop.md"
+	 ,"Image-Loader.md"
+       -}["Text-Font-and-Size.md"
+	 ,"Text-Color.md"
+	 ,"Text-Stroke.md"
+	 ,"Text-Align.md"
+	 ,"Text-Baseline.md"
+	 ,"Text-Metrics.md"
+	 ,"Text-Wrap.md"
+	 ,"Translate-Transform.md"
+	 ,"Shadow.md"
+	 ,"Global-Alpha.md"
+	 ,"Clipping-Region.md"
+	 ,"Global-Composite-Operations.md"
+	 ,"Get-Image-Data-URL.md"
+	 ]
 
 main :: IO ()
 main = do

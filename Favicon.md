@@ -25,13 +25,13 @@ main = blankCanvas 3000 $ \ context -> do -- start blank canvas on port 3000
              lineCap "round"
              stroke()                     
 
-	     beginPath()
-	     rect(0.5,1.5,31,22)
-	     fillStyle "white"
-	     fill()
-	     lineWidth 1
-	     strokeStyle "red"
-	     stroke()
+             beginPath()
+             rect(0.5,1.5,31,22)
+             fillStyle "white"
+             fill()
+             lineWidth 1
+             strokeStyle "red"
+             stroke()
 
              beginPath()
              moveTo(4,25.5)

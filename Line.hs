@@ -6,9 +6,10 @@ import Wiki -- (578,200)
 
 main = blankCanvas 3000 $ \ context -> do
     send context $ do
-	moveTo(100,150)
-	lineTo(450,50)
-	stroke()
+        moveTo(100,150)
+        lineTo(450,50)
+        stroke()
+
 
     wiki $ snapShot context "images/Line.png"
     wiki $ close context

@@ -69,10 +69,10 @@ loop context board turn = do
                                                     ]]
 
                                 { eMetaKey = False
-	       	      		, ePageXY = return $ press
-				, eType = "keypress"
-				, eWhich = Nothing
-				}
+                                , ePageXY = return $ press
+                                , eType = "keypress"
+                                , eWhich = Nothing
+                                }
         event <- wait context
 
 
