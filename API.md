@@ -11,7 +11,8 @@ The `Canvas` monad forms a JavaScript/Canvas DSL, and we, where possible, stick 
 
 Here are the main `Canvas` monadic functions, in both JavaScript and Haskell.
 
-| JavaScript           | Haskell                    |
+| JavaScript           | Haskell Type               |
 |----------------------|----------------------------|
-| void save( )         | save :: () -> Canvas ()    |
-| void restore( )      | restore :: () -> Canvas () |
+| void save( )         |  () -> Canvas ()           |
+| void restore( )      |  () -> Canvas ()           |
+
