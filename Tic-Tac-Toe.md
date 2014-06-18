@@ -61,18 +61,7 @@ loop context board turn = do
                     if r `elem` [-1..1] then Just (signum r) else Nothing
                 where r = round (x * 3.3333)
 
-        let press = (width / 2 + fromIntegral x * (sz / 4),height / 2 + fromIntegral y * (sz / 4))
-                where (x,y) = head [ ix | (ix,Nothing) 
-                                                 <- [ ((x,y),Map.lookup (x,y) board)
-                                                    | y <- [-1,0,1]
-                                                    , x <- [-1,0,1]
-                                                    ]]
 
-                                { eMetaKey = False
-                                , ePageXY = return $ press
-                                , eType = "keypress"
-                                , eWhich = Nothing
-                                }
         event <- wait context
 
 
