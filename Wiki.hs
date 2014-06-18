@@ -15,6 +15,9 @@ import Data.Time.Clock.POSIX
 import System.Process
 import Data.Text.Encoding
 import qualified Data.Text as Text
+import Control.Concurrent
+import System.Posix.Process	
+import System.Process
 
 snapShot :: Context -> FilePath -> IO ()
 snapShot context fileName = do
@@ -69,7 +72,12 @@ wiki :: a -> a
 wiki = id
 
 close :: Context -> IO ()
-close context = send context $ eval "open(location, '_self').close()"
+close context = do
+        p <- getProcessID 
+        callProcess "kill" [show p]
+--        send context $ eval "open(location, '_self').close()"
+--        threadDelay (1000 * 1000)
+        quit
 
 quit :: IO a
 quit = exitSuccess
