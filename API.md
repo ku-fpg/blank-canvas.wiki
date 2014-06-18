@@ -104,8 +104,8 @@ Note: We also support an overloaded **strokeStyle** and **fillStyle**, by import
 
 | Context Attribute        | Haskell Type               |
 |----------------------|----------------------------|
-| **strokeStyle** any  | Style style => style -> Canvas () |
-| **fillStyle** any    | Style style => style -> Canvas () |
+| **strokeStyle** any  | Style.strokeStyle :: Style style => style -> Canvas () |
+| **fillStyle** any    | Style.fillStyle :: Style style => style -> Canvas () |
 
 The reason these generalized versions are not exported by default is that they clash with the overloaded strings used by `Text`.
 
@@ -203,7 +203,7 @@ Note that **createImageData** does *not* use the `Canvas` monad, because the `Im
 | Context Method           | Haskell Type               |
 |----------------------|----------------------------|
 | **new Image**() | Text -> Canvas CanvasImage |newCanvas :: (Int, Int) -> Canvas CanvasImage |
-| **document.createElement('canvas');** | (Int, Int) -> Canvas CanvasContext |
+| **document.createElement('canvas')** | (Int, Int) -> Canvas CanvasContext |
 
 
 
