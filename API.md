@@ -11,6 +11,28 @@ The `Canvas` monad forms a JavaScript/Canvas DSL, and we, where possible, stick 
 
 Here are the main `Canvas` monadic functions, in both JavaScript and Haskell.
 
+### Canvas element
+
+| JavaScript           | Haskell Idiom              |
+|----------------------|----------------------------|
+| unsigned long **width**       |  (width,_) <- size |
+| unsigned long **height**      |  (_,height) <- size |
+
+
+size :: Canvas (Float, Float)
+
+
+Typical usage is
+
+  (width,height) <- size
+  ... (width and height are now defined) ...
+Note that this call always returns the same values; we do not support dynamic re-sizing.
+
+| JavaScript             | Haskell Type       |
+|------------------------|--------------------|
+| string **toDataURL**() | () -> Canvas Text  |
+
+
 ### 2D Context
 
 | JavaScript           | Haskell Type               |
