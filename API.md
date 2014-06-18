@@ -1,4 +1,4 @@
-**blank-canvas** is a set of bindings to the HTML5 Canvas API. This tutorial is in the form of executable examples of blank-canvas in use.
+**blank-canvas** is a set of bindings to the HTML5 Canvas API. 
 
 The HTML5 Canvas operations are transliterations of the JavaScript API.
 A good starting point is a [HTML5 Canvas Cheat Sheet](http://www.nihilogic.dk/labs/canvas_sheet/HTML5_Canvas_Cheat_Sheet.pdf),
