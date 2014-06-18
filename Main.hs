@@ -19,11 +19,20 @@ movies = ["Rotating_Square","Tic_Tac_Toe"]
 examples = ["Red_Line","Favicon"]
 
 tutorial = ["Line", "Line_Width", "Line_Color", "Line_Cap"] 
+        ++ ["Arc","Quadratic_Curve","Bezier_Curve"]
+        ++ ["Path","Line_Join","Rounded_Corners"]
+        ++ ["Custom_Shape","Rectangle","Circle","Semicircle"]
+--	++ ["Shape_Fill","Linear_Gradient","Radial_Gradient","Pattern"]
+--	++ ["Image","Image_Size","Image_Crop","Image_Loader"]
+        ++ ["Text_Font_and_Size","Text_Color","Text_Stroke","Text_Align","Text_Baseline","Text_Metrics","Text_Wrap"]
+	++ ["Translate_Transform"]
+        ++ ["Shadow","Global_Alpha","Clipping_Region","Global_Composite_Operations"]
+--        ++ ["Get_Image_Data_URL"]
 
 main = shakeArgs shakeOptions $ do
     want ["images/" ++ nm ++ ".gif" | nm <- movies]
---    want ["images/" ++ nm ++ ".png" | nm <- exaamples]
---    want ["images/" ++ nm ++ ".png" | nm <- tutorial]
+    want ["images/" ++ nm ++ ".png" | nm <- examples]
+    want ["images/" ++ nm ++ ".png" | nm <- tutorial]
 
     ["images/*.png", "images/*.gif"] |*> \out -> do
         let nm = takeBaseName out
@@ -103,6 +112,7 @@ main = shakeArgs shakeOptions $ do
                 | ln <- lines txt 
                 , not ("wiki $" `isInfixOf` ln)         -- remove the wiki stuff
                 , not ("import Wiki" `isPrefixOf` ln)
+                , not ("html5canvastutorials" `isInfixOf` ln)
                 ]
                                
         let new = unlines $

@@ -7,6 +7,8 @@
 module Main where
 
 import Graphics.Blank
+import qualified Data.Text as Text
+
 
 main = blankCanvas 3000 $ \ context -> do
     send context $ do
@@ -15,8 +17,6 @@ main = blankCanvas 3000 $ \ context -> do
         console_log tempCanvas
         (w,h) <- with tempCanvas $ size
         console_log $ Text.pack $ show $ (w,h)
-
-        sync
         
         let squareWidth = 55;
         let circleRadius = 35;
@@ -68,32 +68,4 @@ main = blankCanvas 3000 $ \ context -> do
               | (comps,y)         <- compss `zip` [0..]
               , (thisOperation,x) <- comps  `zip` [0..]
               ]
-
-example_2_3_4 canvas = do
-   url <- send canvas $ do
-        beginPath();
-        moveTo(170, 80);
-        bezierCurveTo(130, 100, 130, 150, 230, 150);
-        bezierCurveTo(250, 180, 320, 180, 340, 150);
-        bezierCurveTo(420, 150, 420, 120, 390, 100);
-        bezierCurveTo(430, 40, 370, 30, 340, 50);
-        bezierCurveTo(320, 5, 250, 20, 250, 50);
-        bezierCurveTo(200, 5, 150, 20, 170, 80);
-      -- complete custom shape
-        closePath();
-        lineWidth 5;
-        strokeStyle "blue";
-        stroke();
-        toDataURL();
-
-   send canvas $ do
-        font "18pt Calibri"
-        fillText(Text.pack $ show $ Text.take 50 $ url, 10, 300)
-
-example_2_3_5 canvas = do
-   fileName <- return "" -- getDataFileName "static/data/dataURL.txt"
-   url <- Text.IO.readFile fileName
-   send canvas $ do
-           img <- newImage url
-           drawImage (img,[0,0])
 ````

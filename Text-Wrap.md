@@ -7,13 +7,15 @@
 module Main where
 
 import Graphics.Blank
+import qualified Data.Text as Text
+import Data.Monoid
 
 main = blankCanvas 3000 $ \ context -> do
     send context $ do
         (width,height) <- size
         font "lighter 16pt Calibri"
         fillStyle "#000"
-        let maxWidth = width / 3
+        let maxWidth = 400
         wrapText 0 (Text.words message) ((width - maxWidth) / 2) 60 maxWidth 25
     where
 

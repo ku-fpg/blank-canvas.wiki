@@ -2,6 +2,7 @@
 module Main where
 
 import Graphics.Blank
+import qualfied Graphics.Blank.Style as Style
 import Wiki -- (578,200)
 
 main = blankCanvas 3000 $ \ context -> do

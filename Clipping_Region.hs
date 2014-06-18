@@ -51,9 +51,5 @@ main = blankCanvas 3000 $ \ context -> do
       strokeStyle "blue";
       stroke();
 
-sync = do _ <- size
-          return ()
-
-
     wiki $ snapShot context "images/Clipping_Region.png"
     wiki $ close context

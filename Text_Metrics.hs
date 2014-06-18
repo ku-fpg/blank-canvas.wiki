@@ -2,6 +2,8 @@
 module Main where
 
 import Graphics.Blank
+import qualified Data.Text as Text
+import Data.Monoid
 import Wiki -- (578,200)
 
 main = blankCanvas 3000 $ \ context -> do

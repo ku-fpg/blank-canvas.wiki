@@ -7,6 +7,8 @@
 module Main where
 
 import Graphics.Blank
+import qualified Data.Text as Text
+import Data.Monoid
 
 main = blankCanvas 3000 $ \ context -> do
     send context $ do

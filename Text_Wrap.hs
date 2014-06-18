@@ -2,6 +2,8 @@
 module Main where
 
 import Graphics.Blank
+import qualified Data.Text as Text
+import Data.Monoid
 import Wiki -- (578,200)
 
 main = blankCanvas 3000 $ \ context -> do
@@ -9,8 +11,10 @@ main = blankCanvas 3000 $ \ context -> do
         (width,height) <- size
         font "lighter 16pt Calibri"
         fillStyle "#000"
-        let maxWidth = width / 3
+        let maxWidth = 400
         wrapText 0 (Text.words message) ((width - maxWidth) / 2) 60 maxWidth 25
+    wiki $ snapShot context "images/Text_Wrap.png"
+    wiki $ close context
     where
 
         message = "All the world's a stage, and all the men and women merely players. " <>
@@ -26,5 +30,3 @@ main = blankCanvas 3000 $ \ context -> do
 
 
 
-    wiki $ snapShot context "images/Text_Wrap.png"
-    wiki $ close context

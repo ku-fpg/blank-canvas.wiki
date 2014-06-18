@@ -54,7 +54,4 @@ main = blankCanvas 3000 $ \ context -> do
       lineWidth 10;
       strokeStyle "blue";
       stroke();
-
-sync = do _ <- size
-          return ()
 ````
