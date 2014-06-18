@@ -6,5 +6,8 @@ See also [[Canvas Tutorial]] which has many smaller examples that systematically
  * Simple [[Red Line]]
  * [[Rotating Square]] :cinema:
  * [[Tic Tac Toe]] Game :cinema:
+ * [[Bounce]] :cinema:
+ * [[Key_Read]] :cinema: :
+ * [[Square]] :cinema: 
  * [[Favicon]], the favicon for blank-canvas
 
