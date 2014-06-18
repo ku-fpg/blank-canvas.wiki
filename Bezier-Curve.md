@@ -1,4 +1,3 @@
-&laquo;[html5canvastutorials version](http://www.html5canvastutorials.com/tutorials/)&raquo;
 
 [[images/Bezier_Curve.png]]
 

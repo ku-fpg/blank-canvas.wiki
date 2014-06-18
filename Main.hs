@@ -112,11 +112,11 @@ main = shakeArgs shakeOptions $ do
                 | ln <- lines txt 
                 , not ("wiki $" `isInfixOf` ln)         -- remove the wiki stuff
                 , not ("import Wiki" `isPrefixOf` ln)
-                , not ("html5canvastutorials" `isInfixOf` ln)
                 ]
                                
         let new = unlines $
-                       textToKeep ++
+                       [ t | t <- textToKeep 
+                       ] ++
                        ["````Haskell"] ++
                        map (untabify 0) prog  ++
                        ["````"]
