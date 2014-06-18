@@ -48,5 +48,6 @@ This part of the tutorial follows the [HTML5 tutorials](http://www.html5canvastu
 ### Composites
 
 ### Image Data & URLs
-
+ * [[Get Image Data URL]]
+ * [[Load Image Data URL]]
 
