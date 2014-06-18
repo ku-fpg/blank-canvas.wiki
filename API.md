@@ -15,23 +15,23 @@ Here are the main `Canvas` monadic functions, in both JavaScript and Haskell.
 
 | JavaScript           | Haskell Type               |
 |----------------------|----------------------------|
-| void save( )         |  () -> Canvas ()           |
-| void restore( )      |  () -> Canvas ()           |
+| void **save**()          |  () -> Canvas ()           |
+| void **restore**()       |  () -> Canvas ()           |
 
 ### Transformation
 
 | JavaScript           | Haskell Type               |
 |----------------------|----------------------------|
 | void **scale**(float x,float y) | (Float, Float) -> Canvas () |
-| void rotate(float angle)						    | Float -> Canvas () |
-| void translate(float x,float y)  			      	    | (Float, Float) -> Canvas () |
-| void transform(float m11, float m12, float m21, float m22, float dx, float dy) 	    | (Float, Float, Float, Float, Float, Float) -> Canvas () |
-| void setTransform(float m11, float m12,float m21, float m22, float dx, float dy) 	    | (Float, Float, Float, Float, Float, Float) -> Canvas () |
+| void **rotate**(float angle)						    | Float -> Canvas () |
+| void **translate**(float x,float y)  			      	    | (Float, Float) -> Canvas () |
+| void **transform**(float m11, float m12, float m21, float m22, float dx, float dy) 	    | (Float, Float, Float, Float, Float, Float) -> Canvas () |
+| void **setTransform**(float m11, float m12,float m21, float m22, float dx, float dy) 	    | (Float, Float, Float, Float, Float, Float) -> Canvas () |
 
 ### Image drawing
 
 | JavaScript           | Haskell Type               |
 |----------------------|----------------------------|
-| void drawImage (Object image, float dx, float dy, [Optional] float dw, float dh) | Image image => (image, [Float]) -> Canvas () |
-| void drawImage( Object image, float sx, float sy, float sw, float sh, float dx, float dy, float dw, float dh) | Image image => (image, [Float]) -> Canvas () |
+| void **drawImage**(Object image, float dx, float dy, [Optional] float dw, float dh) | Image image => (image, [Float]) -> Canvas () |
+| void **drawImage**(Object image, float sx, float sy, float sw, float sh, float dx, float dy, float dw, float dh) | Image image => (image, [Float]) -> Canvas () |
 
