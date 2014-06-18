@@ -22,7 +22,7 @@ Here are the main `Canvas` monadic functions, in both JavaScript and Haskell.
 
 | JavaScript           | Haskell Type               |
 |----------------------|----------------------------|
-| void scale(float x,float y) | (Float, Float) -> Canvas () |
+| void **scale**(float x,float y) | (Float, Float) -> Canvas () |
 | void rotate(float angle)						    | Float -> Canvas () |
 | void translate(float x,float y)  			      	    | (Float, Float) -> Canvas () |
 | void transform(float m11, float m12, float m21, float m22, float dx, float dy) 	    | (Float, Float, Float, Float, Float, Float) -> Canvas () |
