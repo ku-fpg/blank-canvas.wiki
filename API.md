@@ -125,23 +125,23 @@ Note that **addColorStop** is in the `Canvas` monad, and takes `CanvasGradient` 
 
 ### Paths
 
-##### Attributes
+##### Methods
 
 | Context Method           | Haskell Type               |
 |----------------------|----------------------------|
-| **beginPath** | () -> Canvas () |
-| **closePath** | () -> Canvas () |
-| **fill** | () -> Canvas () |
-| **stroke** | () -> Canvas () |
-| **clip** | () -> Canvas () |
-| **moveTo** | (Float, Float) -> Canvas () |
-| **lineTo** | (Float, Float) -> Canvas () |
-| **quadraticCurveTo** | (Float, Float, Float, Float) -> Canvas () |
-| **bezierCurveTo** | (Float, Float, Float, Float, Float, Float) -> Canvas () |
-| **arcTo** | (Float, Float, Float, Float, Float) -> Canvas () |
-| **arc** | (Float, Float, Float, Float, Float, Bool) -> Canvas () |
-| **rect** | (Float, Float, Float, Float) -> Canvas () |
-| **isPointInPath** | (Float, Float) -> Canvas Bool |
+| **beginPath**() | () -> Canvas () |
+| **closePath**() | () -> Canvas () |
+| **fill**() | () -> Canvas () |
+| **stroke**() | () -> Canvas () |
+| **clip**() | () -> Canvas () |
+| **moveTo**(float x, float y) | (Float, Float) -> Canvas () |
+| **lineTo**(float x, float y) | (Float, Float) -> Canvas () |
+| **quadraticCurveTo**(float cpx, float cpy,float x, float y ) | (Float, Float, Float, Float) -> Canvas () |
+| **bezierCurveTo**(float cp1x, float cp1y, float cp2x, float cp2y, float x, float y ) | (Float, Float, Float, Float, Float, Float) -> Canvas () |
+| **arcTo**(float x1, float y1, float x2, float y2, float radius ) | (Float, Float, Float, Float, Float) -> Canvas () |
+| **arc**(float x, float y, float radius, float startAngle, float endAngle, boolean anticlockwise) | (Float, Float, Float, Float, Float, Bool) -> Canvas () |
+| **rect**(float x, float y, float w, float h) | (Float, Float, Float, Float) -> Canvas () |
+| **isPointInPath**(float x, float y) | (Float, Float) -> Canvas Bool |
 
 ### Text
 
