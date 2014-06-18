@@ -8,8 +8,6 @@
 
 That's it!
 
-### Hackage
-
 ### Documentation
 
  * [Hackage documentation](https://hackage.haskell.org/package/blank-canvas)
