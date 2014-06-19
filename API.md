@@ -11,6 +11,22 @@ The `Canvas` monad forms a JavaScript/Canvas DSL, and we, where possible, stick 
 
 Specifically, here are the main `Canvas` monadic functions, in both JavaScript and Haskell.
 
+### Datatypes in blank-canvas
+
+| Datatype          | Size | Style | Image | JSArg | Notes |
+|-------------------|------|-------|-------|-------|-------|
+| Context	    |      |       |       |       |       |
+| CanvasPattern	    |      |       |       |       |       |
+| CanvasGradient    |      |       |       |       |       |
+| CanvasImage	    |      |       |       |       |       |
+| CanvasContext	    |      |       |       |       |       |
+| ImageData	    |      |       |       |       |       |
+| Bool	            |      |       |       |       |       |
+| Float	            |      |       |       |       |       |
+| Int	            |      |       |       |       |       |
+| Text	            |      |       |       |       |       |
+| [a]	            |      |       |       |       |       |
+
 ### Canvas element
 
 ##### Attributes
