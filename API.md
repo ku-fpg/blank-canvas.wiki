@@ -19,7 +19,7 @@ Specifically, here are the main `Canvas` monadic functions, in both JavaScript a
 |---------------|----------------|----------|----------|----------|
 | **Context**	|                    | **blankCanvas** | **send** | The main Graphics Context. Contains the default **CanvasContext**  |
 | CanvasImage	| :white_check_mark: | newImage | drawImage | A first-class image handle |
-| CanvasContext	| :white_check_mark: | newContext<BR>myContext<BR>canvasContext | with | A first-class offscreen canvas handle | 
+| CanvasContext	| :white_check_mark: | newContext<BR>myContext<BR>deviceCanvasContext | with | A first-class offscreen canvas handle | 
 | ImageData	|                    | createImageData<BR> getImageData | putImageData | An unsigned byte 'Vector' of raw image data |
 
 ###### Style Types (drawing style)
