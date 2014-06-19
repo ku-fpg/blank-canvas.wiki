@@ -43,7 +43,7 @@ go context = do
      let loop (balls,cols) = do
 
              send context $ do
-                clearCanvas
+                clearCanvas context
                 sequence_
                      [ showBall xy col
                      | (xy,_,col) <- balls
