@@ -13,17 +13,28 @@ Specifically, here are the main `Canvas` monadic functions, in both JavaScript a
 
 ### Datatypes in blank-canvas
 
-| Datatype          | class<BR>Size | class<BR>Style | class<BR>Image | Producer | Consumer | Notes    |
-|-------------------|---------------|----------------|----------------|----------|----------|----------|
-| Context	    | :white_check_mark: |        |    | blankCanvas | send | The main Graphics Context  |
-| CanvasImage	    | :white_check_mark: |  | :white_check_mark: | newImage | drawImage | A first-class image handle |
-| CanvasContext	    | :white_check_mark: |  | :white_check_mark: | newContext | with | A first-class offscreen canvas handle | 
-| ImageData	    | :white_check_mark: |       |               | createImageData<BR> getImageData | putImageData | An unsigned byte 'Vector' of raw image data |
-| Text	            |       | :white_check_mark: |               | - | *              | "red" is a style |
-| CanvasPattern	    |       | :white_check_mark: |               | createPattern | strokeStyle<BR> fillStyle |       |
-| CanvasGradient    |       | :white_check_mark: |               | createLinearGradient<BR>createRadialGradient  | strokeStyle<BR> fillStyle |       |
+###### Size Types (things with a width and height)
 
+| class Size<BR>Datatypes| class<BR>Image | Producer | Consumer | Notes    |
+|---------------|----------------|----------|----------|----------|
+| Context	|                    | blankCanvas | send | The main Graphics Context  |
+| CanvasImage	| :white_check_mark: | newImage | drawImage | A first-class image handle |
+| CanvasContext	| :white_check_mark: | newContext | with | A first-class offscreen canvas handle | 
+| ImageData	|                    | createImageData<BR> getImageData | putImageData | An unsigned byte 'Vector' of raw image data |
 
+###### Style Types (drawing style)
+
+class Style is used by **strokeStyle** and **fillStyle**.
+
+| class Style<BR>Datatype | Producer         | Notes                                 |
+|-------------------------|------------------|---------------------------------------|
+| CanvasPattern	          | createPattern    | A pattern from an Image               |
+| CanvasGradient          | createLinearGradient<BR>createRadialGradient  | A gradient pattern  |
+| Text	                  | *"literal string"* | **"red"** is monochromatic style      |
+
+Note that the monomorphic versions of **strokeStyle** and **fillStyle**
+are imported by default (only work with Text);
+you need to import Graphics.Blank.Style to get the overloaded versions.
 
 ### Canvas element
 
