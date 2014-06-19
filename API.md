@@ -47,8 +47,8 @@ you need to import Graphics.Blank.Style to get the overloaded versions.
 
 | Canvas Attributes    | Haskell Projector          |
 |----------------------|----------------------------|
-|  **width** unsigned long    |  width :: (Size a, Num b) => a -> b |
-|  **height** unsigned long   |  height :: (Size a, Num b) => a -> b |
+|  **width** unsigned long    |  width :: (Image a, Num b) => a -> b |
+|  **height** unsigned long   |  height :: (Image a, Num b) => a -> b |
 
 ##### Methods
 
@@ -219,8 +219,8 @@ Note that **createImageData** does *not* use the `Canvas` monad, because the `Im
 
 | ImageData Attributes      | Haskell Type               |
 |----------------------|----------------------------|
-| **width** unsigned long  | width :: (Size a, Num b) => a -> b -- or pattern matching |
-| **height** unsigned long | height :: (Size a, Num b) => a -> b -- or pattern matching |
+| **width** unsigned long  | width :: (Image a, Num b) => a -> b -- or pattern matching |
+| **height** unsigned long | height :: (Image a, Num b) => a -> b -- or pattern matching |
 | **data** CanvasPixelArray | .. use pattern matching on ImageData .. |
 
     data ImageData = ImageData !Int !Int !(Vector Word8) deriving (Show, Eq, Ord)
