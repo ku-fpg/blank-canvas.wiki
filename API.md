@@ -17,7 +17,7 @@ Specifically, here are the main `Canvas` monadic functions, in both JavaScript a
 
 | class Size<BR>Datatypes | class<BR>Image | Producer | Consumer | Notes    |
 |---------------|---------------------|---------------|----------|----------|
-| **Context**	| :white_check_mark:  | **blankCanvas** | **send** | The main Graphics Context. Contains the default **CanvasContext**  |
+| **DeviceContext**	| :white_check_mark:  | **blankCanvas** | **send** | The main Graphics Context. Contains the default **CanvasContext**  |
 | CanvasImage	| :white_check_mark: | newImage | drawImage | A first-class image handle |
 | CanvasContext	| :white_check_mark: | newContext<BR>myContext<BR>deviceCanvasContext | with | A first-class offscreen canvas handle | 
 | ImageData	|                    | createImageData<BR> getImageData | putImageData | An unsigned byte 'Vector' of raw image data |
