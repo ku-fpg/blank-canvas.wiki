@@ -15,13 +15,10 @@ Specifically, here are the main `Canvas` monadic functions, in both JavaScript a
 
 ##### Attributes
 
-| Canvas Attributes    | Haskell Idiom              |
+| Canvas Attributes    | Haskell Projector          |
 |----------------------|----------------------------|
-|  **width** unsigned long    |  (width,_) <- size |
-|  **height** unsigned long   |  (_,height) <- size |
-| (..).width, (..).height | size :: Canvas (Float,Float) |
-
-Note that `size` always returns the same values; we do not support dynamic re-sizing.
+|  **width** unsigned long    |  width :: (Size a, Num b) => a -> b |
+|  **height** unsigned long   |  height :: (Size a, Num b) => a -> b |
 
 ##### Methods
 
@@ -183,7 +180,7 @@ Note that **addColorStop** is in the `Canvas` monad, and takes `CanvasGradient` 
 | Context Method           | Haskell Type               |
 |----------------------|----------------------------|
 | **createImageData**(float sw, float sh) | (Int, Int) -> ImageData |
-| **createImageData**(ImageData imagedata) | (Not needed; Haskell values are immutable) |
+| **createImageData**(ImageData imagedata) | *(Not needed; Haskell values are immutable)* |
 | **getImageData**(float sx, float sy, float sw, float sh) | (Float, Float, Float, Float) -> Canvas ImageData |
 | **putImageData**(ImageData imagedata,float dx, float dy,[Optional] float dirtyX, float dirtyY , float dirtyWidth, float dirtyHeight) | (ImageData, [Float]) -> Canvas () |
 
@@ -192,8 +189,8 @@ Note that **createImageData** does *not* use the `Canvas` monad, because the `Im
 
 | ImageData Attributes      | Haskell Type               |
 |----------------------|----------------------------|
-| **width** unsigned long  | .. use pattern matching on ImageData .. |
-| **height** unsigned long | .. use pattern matching on ImageData .. |
+| **width** unsigned long  | width :: (Size a, Num b) => a -> b -- or pattern matching |
+| **height** unsigned long | height :: (Size a, Num b) => a -> b -- or pattern matching |
 | **data** CanvasPixelArray | .. use pattern matching on ImageData .. |
 
     data ImageData = ImageData !Int !Int !(Vector Word8) deriving (Show, Eq, Ord)
