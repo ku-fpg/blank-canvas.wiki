@@ -21,13 +21,13 @@ import System.Process
 import Control.Concurrent.STM
 import System.IO.Unsafe
 
-snapShot :: Context -> FilePath -> IO ()
+snapShot :: DeviceContext -> FilePath -> IO ()
 snapShot context fileName = do
         txt <- send context $ do
 
                 tempCanvas <- newCanvas (round (width context + 20),round (height context + 20))
 
-		top <- myContext
+		top <- myCanvasContext
 
                 with tempCanvas $ do
                         -- print a border, because we can (looks better in wiki)
@@ -74,7 +74,7 @@ snapShot context fileName = do
 wiki :: a -> a
 wiki = id
 
-close :: Context -> IO ()
+close :: DeviceContext -> IO ()
 close context = do
         print "dieing"
         p <- getProcessID 
@@ -114,5 +114,5 @@ counter p k = do
     if p n then k n else return ()
 
 
-ev :: Context -> Text -> Int -> IO ()
+ev :: DeviceContext -> Text -> Int -> IO ()
 ev context t c = send context $ trigger $ Event { eMetaKey = False, ePageXY = Nothing, eType = t, eWhich = Just c }

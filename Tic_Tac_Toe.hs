@@ -16,7 +16,7 @@ swap :: XO -> XO
 swap X = O
 swap O = X
 
-loop :: Context -> Map (Int,Int) XO -> XO -> IO ()
+loop :: DeviceContext -> Map (Int,Int) XO -> XO -> IO ()
 loop context board turn = do
         sz <- send context $ do
                 clearRect (0,0,width context,height context)
