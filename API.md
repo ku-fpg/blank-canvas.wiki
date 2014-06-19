@@ -13,14 +13,19 @@ Specifically, here are the main `Canvas` monadic functions, in both JavaScript a
 
 ### Datatypes in blank-canvas
 
-###### Size Types (things with a width and height)
+###### Image Types (things with a width and height, that can appear on a browser)
 
-| class Size<BR>Datatypes | class<BR>Image | Producer | Consumer | Notes    |
-|---------------|---------------------|---------------|----------|----------|
-| **DeviceContext**	| :white_check_mark:  | **blankCanvas** | **send** | The main Graphics Context. Contains the default **CanvasContext**  |
-| CanvasImage	| :white_check_mark: | newImage | drawImage | A first-class image handle |
-| CanvasContext	| :white_check_mark: | newContext<BR>myContext<BR>deviceCanvasContext | with | A first-class offscreen canvas handle | 
-| ImageData	|                    | createImageData<BR> getImageData | putImageData | An unsigned byte 'Vector' of raw image data |
+| Datatypes |  Producer | Consumer | Notes    |
+|-------------------|-----------------|----------|----------|
+| **DeviceContext** | **blankCanvas** | **send** | The main Graphics Context. Contains the default **CanvasContext**  |
+| CanvasImage	    | newImage | drawImage | A first-class image handle |
+| CanvasContext	    | newContext<BR>myContext<BR>deviceCanvasContext | with | A first-class offscreen canvas handle | 
+
+There is also a Haskell-side raw image format.
+
+| Datatypes |  Producer                        | Consumer     | Notes    |
+|-----------|----------------------------------|--------------|----------|
+| ImageData | createImageData<BR> getImageData | putImageData | An unsigned byte 'Vector' of raw image data |
 
 ###### Style Types (drawing style)
 
