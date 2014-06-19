@@ -18,10 +18,10 @@ Specifically, here are the main `Canvas` monadic functions, in both JavaScript a
 | Context	    | :white_check_mark: |        |              | The main Graphics Context  |
 | CanvasImage	    | :white_check_mark: |  | :white_check_mark: | A first-class image handle |
 | CanvasContext	    | :white_check_mark: |  | :white_check_mark: | A first-class offscreen canvas handle | 
-| ImageData	    | :white_check_mark: |       |       |       | An unsigned byte 'Vector' of raw image data |
-| Text	            |       | :white_check_mark: |       |       | "red" is a style |
-| CanvasPattern	    |       | :white_check_mark: |       |       |       |
-| CanvasGradient    |       | :white_check_mark: |       |       |       |
+| ImageData	    | :white_check_mark: |       |               | An unsigned byte 'Vector' of raw image data |
+| Text	            |       | :white_check_mark: |               | "red" is a style |
+| CanvasPattern	    |       | :white_check_mark: |               |       |
+| CanvasGradient    |       | :white_check_mark: |               |       |
 
 
 
