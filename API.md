@@ -13,9 +13,9 @@ Specifically, here are the main `Canvas` monadic functions, in both JavaScript a
 
 ### Datatypes in blank-canvas
 
-| Datatype          | Size         | Style        | Image        | Notes |
-|-------------------|--------------|--------------|--------------|-------|
-| Context	    | :white_check_mark: |        |              | The main Graphics Context  |
+| Datatype          | class<BR>Size | class<BR>Style | class<BR>Image | Producer | Consumer | Notes    |
+|-------------------|---------------|----------------|----------------|----------|----------|----------|
+| Context	    | :white_check_mark: |        |              | blankCanvas | send | The main Graphics Context  |
 | CanvasImage	    | :white_check_mark: |  | :white_check_mark: | A first-class image handle |
 | CanvasContext	    | :white_check_mark: |  | :white_check_mark: | A first-class offscreen canvas handle | 
 | ImageData	    | :white_check_mark: |       |               | An unsigned byte 'Vector' of raw image data |
