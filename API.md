@@ -15,13 +15,13 @@ Specifically, here are the main `Canvas` monadic functions, in both JavaScript a
 
 | Datatype          | class<BR>Size | class<BR>Style | class<BR>Image | Producer | Consumer | Notes    |
 |-------------------|---------------|----------------|----------------|----------|----------|----------|
-| Context	    | :white_check_mark: |        |              | blankCanvas | send | The main Graphics Context  |
-| CanvasImage	    | :white_check_mark: |  | :white_check_mark: | A first-class image handle |
-| CanvasContext	    | :white_check_mark: |  | :white_check_mark: | A first-class offscreen canvas handle | 
-| ImageData	    | :white_check_mark: |       |               | An unsigned byte 'Vector' of raw image data |
-| Text	            |       | :white_check_mark: |               | "red" is a style |
-| CanvasPattern	    |       | :white_check_mark: |               |       |
-| CanvasGradient    |       | :white_check_mark: |               |       |
+| Context	    | :white_check_mark: |        |    | blankCanvas | send | The main Graphics Context  |
+| CanvasImage	    | :white_check_mark: |  | :white_check_mark: | newImage | drawImage | A first-class image handle |
+| CanvasContext	    | :white_check_mark: |  | :white_check_mark: | newContext | with | A first-class offscreen canvas handle | 
+| ImageData	    | :white_check_mark: |       |               | createImageData<BR> getImageData | putImageData | An unsigned byte 'Vector' of raw image data |
+| Text	            |       | :white_check_mark: |               | - | *              | "red" is a style |
+| CanvasPattern	    |       | :white_check_mark: |               | createPattern | strokeStyle<BR> fillStyle |       |
+| CanvasGradient    |       | :white_check_mark: |               | createLinearGradient<BR>createRadialGradient  | strokeStyle<BR> fillStyle |       |
 
 
 
