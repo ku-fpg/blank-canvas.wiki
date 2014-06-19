@@ -137,7 +137,7 @@ The reason these generalized versions are not exported by default is that they c
 |----------------------|----------------------------|
 | **createLinearGradient**(float x0, float y0, float x1, float y1) | (Float, Float, Float, Float) -> Canvas CanvasGradient |
 | **createRadialGradient**(float x0, float y0, float r0, float x1, float y1, float r1) | (Float, Float, Float, Float, Float, Float) -> Canvas CanvasGradient |
-| **createPattern**(Object image, string repetition) | (CanvasImage, Text) -> Canvas CanvasPattern |
+| **createPattern**(Object image, string repetition) | Image image => (image, Text) -> Canvas CanvasPattern |
 
 | CanvasGradient Method           | Haskell Type               |
 |----------------------|----------------------------|
