@@ -15,9 +15,9 @@ Specifically, here are the main `Canvas` monadic functions, in both JavaScript a
 
 ###### Size Types (things with a width and height)
 
-| class Size<BR>Datatypes| class<BR>Image | Producer | Consumer | Notes    |
-|---------------|----------------|----------|----------|----------|
-| **Context**	|                    | **blankCanvas** | **send** | The main Graphics Context. Contains the default **CanvasContext**  |
+| class Size<BR>Datatypes | class<BR>Image | Producer | Consumer | Notes    |
+|---------------|---------------------|---------------|----------|----------|
+| **Context**	| :white_check_mark:  | **blankCanvas** | **send** | The main Graphics Context. Contains the default **CanvasContext**  |
 | CanvasImage	| :white_check_mark: | newImage | drawImage | A first-class image handle |
 | CanvasContext	| :white_check_mark: | newContext<BR>myContext<BR>deviceCanvasContext | with | A first-class offscreen canvas handle | 
 | ImageData	|                    | createImageData<BR> getImageData | putImageData | An unsigned byte 'Vector' of raw image data |
@@ -228,7 +228,6 @@ Note that **createImageData** does *not* use the `Canvas` monad, because the `Im
 | **document.createElement('canvas')** | newCanvas :: (Int, Int) -> Canvas CanvasContext |
 | | with :: CanvasContext -> Canvas a -> Canvas a |
 | | myContext :: Canvas CanvasContext |
-
 
 
 
