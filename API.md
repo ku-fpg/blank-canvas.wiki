@@ -201,8 +201,8 @@ Note that **createImageData** does *not* use the `Canvas` monad, because the `Im
 |----------------------|----------------------------|
 | **new Image**() | Text -> Canvas CanvasImage |newCanvas :: (Int, Int) -> Canvas CanvasImage |
 | **document.createElement('canvas')** | (Int, Int) -> Canvas CanvasContext |
-
-
+| | with :: CanvasContext -> Canvas a -> Canvas a ]
+| | myContext :: Canvas CanvasContext |
 
 
 
