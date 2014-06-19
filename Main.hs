@@ -14,6 +14,8 @@ import Control.Concurrent
 import Data.Char
 import System.Directory
 
+-- to clean: rm images/*png images/*gif examples/*hs
+
 movies = ["Rotating_Square","Tic_Tac_Toe","Bounce","Key_Read","Square"]
 
 examples = ["Red_Line","Favicon"]
