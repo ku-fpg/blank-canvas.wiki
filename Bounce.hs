@@ -35,12 +35,9 @@ moveBall ((x,y),d,a) = ((x,y+d),d+0.5,a)
 
 go context = do
 
-     (width,height) <- send context size
-     print (width,height)
-
      let bounce :: Ball a -> Ball a
          bounce ((x,y),d,a)
-            | y + 25 >= height && d > 0 = ((x,y),-(d-0.5)*0.97,a)
+            | y + 25 >= height context && d > 0 = ((x,y),-(d-0.5)*0.97,a)
             | otherwise         = ((x,y),d,a)
 
      let loop (balls,cols) = do

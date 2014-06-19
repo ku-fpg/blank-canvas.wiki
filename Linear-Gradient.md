@@ -9,10 +9,9 @@ import Graphics.Blank
 import qualified Graphics.Blank.Style as Style
 
 main = blankCanvas 3000 $ \ context -> do
-    send context $ do
-        (width,height) <- size
-        rect(0, 0, width, height)
-        grd <- createLinearGradient(0, 0, width, height)
+    send context $ do        
+        rect(0, 0, width context, height context)
+        grd <- createLinearGradient(0, 0, width context, height context)
         -- light blue
         grd # addColorStop(0, "#8ED6FF")
         -- dark blue

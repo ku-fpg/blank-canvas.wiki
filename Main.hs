@@ -257,7 +257,7 @@ update fileName = do
         _browser <- createProcess (proc "/usr/bin/open" 
                                ["-a"
                                ,"/Applications/Google Chrome.app"
-                               ,"http://localhost:3000/?height=" ++ show h ++ "&width=" ++ show w])
+                               ,"http://localhost:3000/?height context=" ++ show h ++ "&width context=" ++ show w])
          -- wait 2 seconds, for things to start
         threadDelay (3 * 1000 * 1000)
         terminateProcess ghc

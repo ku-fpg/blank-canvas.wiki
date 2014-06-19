@@ -7,8 +7,7 @@ import Wiki -- (578,200)
 
 main = blankCanvas 3000 $ \ context -> do
     send context $ do
-        (width,height) <- size
-        rect(0, 0, width, height)
+        rect(0, 0, width context, height context)
         grd <- createRadialGradient (238, 50, 10, 238, 50, 300)
         -- light blue
         grd # addColorStop(0, "#8ED6FF")

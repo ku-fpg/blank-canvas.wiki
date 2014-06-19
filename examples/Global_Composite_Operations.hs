@@ -7,10 +7,10 @@ import qualified Data.Text as Text
 
 main = blankCanvas 3000 $ \ context -> do
     send context $ do
-        (width,height) <- size
-        tempCanvas <- newCanvas (round width,round height)
+        
+        tempCanvas <- newCanvas (round (width context),round (height context))
         console_log tempCanvas
-        (w,h) <- with tempCanvas $ size
+        (w,h) <- return (round (width context),round (height context))
         console_log $ Text.pack $ show $ (w,h)
         
         let squareWidth = 55;
@@ -35,7 +35,7 @@ main = blankCanvas 3000 $ \ context -> do
                 with tempCanvas $ do
                         save();
 
-                        clearRect(0, 0, width, height);
+                        clearRect(0, 0, width context, height context);
                         -- draw rectangle (destination)
                         beginPath();
                         rect(0, 0, squareWidth, squareWidth);

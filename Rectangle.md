@@ -9,7 +9,6 @@ import Graphics.Blank
 
 main = blankCanvas 3000 $ \ context -> do
     send context $ do
-        (width,height) <- size
         beginPath();
         rect(188, 50, 200, 100);
         fillStyle "yellow";

@@ -24,9 +24,8 @@ import System.IO.Unsafe
 snapShot :: Context -> FilePath -> IO ()
 snapShot context fileName = do
         txt <- send context $ do
-                (width,height) <- size
 
-                tempCanvas <- newCanvas (round (width + 20),round (height + 20))
+                tempCanvas <- newCanvas (round (width context + 20),round (height context + 20))
 
                 with tempCanvas $ do
                         -- print a border, because we can (looks better in wiki)
@@ -34,9 +33,9 @@ snapShot context fileName = do
                         save()
                         beginPath()
                         moveTo(1,1)
-                        lineTo(width+1,1)
-                        lineTo(width+1,height+1)
-                        lineTo(1,height+1)
+                        lineTo(width context+1,1)
+                        lineTo(width context+1,height context+1)
+                        lineTo(1,height context+1)
                         closePath()
                         fillStyle "white"
 
@@ -49,9 +48,9 @@ snapShot context fileName = do
 
                         beginPath()
                         moveTo(0.5,0.5)
-                        lineTo(width+1.5,0.5)
-                        lineTo(width+1.5,height+1.5)
-                        lineTo(0.5,height+1.5)
+                        lineTo(width context+1.5,0.5)
+                        lineTo(width context+1.5,height context+1.5)
+                        lineTo(0.5,height context+1.5)
                         closePath()
 
                         shadowOffsetX 0

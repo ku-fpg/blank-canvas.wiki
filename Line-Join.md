@@ -9,7 +9,7 @@ import Graphics.Blank
 
 main = blankCanvas 3000 $ \ context -> do
     send context $ do
-        (width,height) <- size
+        
         lineWidth 25;
 
       -- miter line join (left)

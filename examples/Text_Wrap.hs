@@ -7,11 +7,10 @@ import Data.Monoid
 
 main = blankCanvas 3000 $ \ context -> do
     send context $ do
-        (width,height) <- size
         font "lighter 16pt Calibri"
         fillStyle "#000"
         let maxWidth = 400
-        wrapText 0 (Text.words message) ((width - maxWidth) / 2) 60 maxWidth 25
+        wrapText 0 (Text.words message) ((width context - maxWidth) / 2) 60 maxWidth 25
     where
 
         message = "All the world's a stage, and all the men and women merely players. " <>

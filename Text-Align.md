@@ -9,9 +9,8 @@ import Graphics.Blank
 
 main = blankCanvas 3000 $ \ context -> do
     send context $ do
-        (width,height) <- size
-        let x = width / 2
-        let y = height / 2
+        let x = width context / 2
+        let y = height context / 2
         font "30pt Calibri"
         textAlign "center"
         fillStyle "blue"

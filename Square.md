@@ -30,8 +30,6 @@ main = blankCanvas 3000 { events = ["mousedown"] } $ \ context -> do
                         Just (x',y') -> loop (x',y') colors
 
           print "calling size"                
-          (width,height) <- send context size
-          print ("got size ", (width,height))
-          loop (width / 2,height / 2)
+          loop (width context / 2,height context / 2)
                (cycle [ "#749871", "#1887f2", "#808080", "f01234"])
 ````

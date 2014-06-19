@@ -6,7 +6,6 @@ import Wiki -- (578,200)
 
 main = blankCanvas 3000 $ \ context -> do
     send context $ do
-        (width,height) <- size
         beginPath();
         arc(288, 75, 70, 0, pi, False);
         closePath();

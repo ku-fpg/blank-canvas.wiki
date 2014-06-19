@@ -9,7 +9,6 @@ import Graphics.Blank
 
 main = blankCanvas 3000 $ \ context -> do
     send context $ do
-        (width,height) <- size
         beginPath();
         moveTo(170, 80);
         bezierCurveTo(130, 100, 130, 150, 230, 150);

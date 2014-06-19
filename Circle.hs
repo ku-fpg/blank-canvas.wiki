@@ -6,9 +6,8 @@ import Wiki -- (578,200)
 
 main = blankCanvas 3000 $ \ context -> do
     send context $ do
-        (width,height) <- size
-        let centerX = width / 2
-        let centerY = height / 2
+        let centerX = width context / 2
+        let centerY = height context / 2
         let radius = 70
 
         beginPath()

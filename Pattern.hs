@@ -7,10 +7,9 @@ import Wiki -- (578,200)
 
 main = blankCanvas 3000 { static = ["images/Haskell.jpg"] } $ \ context -> do
     send context $ do
-        (width,height) <- size
         imageObj <- newImage "/images/Haskell.jpg"
         pattern <- createPattern (imageObj,"repeat")
-        rect(0, 0, width, height);
+        rect(0, 0, width context, height context);
         Style.fillStyle pattern;
         fill();
 

@@ -8,11 +8,10 @@ import Wiki -- (578,200)
 
 main = blankCanvas 3000 $ \ context -> do
     send context $ do
-        (width,height) <- size
         font "lighter 16pt Calibri"
         fillStyle "#000"
         let maxWidth = 400
-        wrapText 0 (Text.words message) ((width - maxWidth) / 2) 60 maxWidth 25
+        wrapText 0 (Text.words message) ((width context - maxWidth) / 2) 60 maxWidth 25
     wiki $ snapShot context "images/Text_Wrap.png"
     wiki $ close context
     where

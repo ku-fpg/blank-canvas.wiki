@@ -5,9 +5,8 @@ import Graphics.Blank
 
 main = blankCanvas 3000 $ \ context -> do
     send context $ do
-        (width,height) <- size
-        let centerX = width / 2;
-        let centerY = height / 2;
+        let centerX = width context / 2;
+        let centerY = height context / 2;
         let radius = 75;
         let startingAngle = 1.1 * pi
         let endingAngle = 1.9 * pi

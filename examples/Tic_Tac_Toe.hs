@@ -16,16 +16,13 @@ swap O = X
 
 loop :: Context -> Map (Int,Int) XO -> XO -> IO ()
 loop context board turn = do
---        print board
---        print turn
-        (width,height,sz) <- send context $ do
-                (width,height) <- size
-                clearRect (0,0,width,height)
+        sz <- send context $ do
+                clearRect (0,0,width context,height context)
                 beginPath()
 
-                let sz = min width height
+                let sz = min (width context) (height context)
                 save()
-                translate (width / 2,height / 2)
+                translate (width context / 2,height context / 2)
                 sequence_ [ do bigLine (-sz * 0.45,n) (sz * 0.45,n)
                                bigLine (n,-sz * 0.45) (n,sz * 0.45)
                           | n <- [-sz * 0.15,sz * 0.15]
@@ -43,12 +40,12 @@ loop context board turn = do
                           , y <- [-1,0,1]
                           ]
                 restore()
-                return (width,height,sz)
+                return sz
 
         let pointToSq :: (Float,Float) -> Maybe (Int,Int)
             pointToSq (x,y) = do
-                    x' <- fd ((x - width / 2) / sz)
-                    y' <- fd ((y - height / 2) / sz)
+                    x' <- fd ((x - width context / 2) / sz)
+                    y' <- fd ((y - height context / 2) / sz)
                     return (x',y')
 
             fd x = 

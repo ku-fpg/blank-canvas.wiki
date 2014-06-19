@@ -10,11 +10,10 @@ main = blankCanvas 3000 $ \ context -> do
 
 loop context n = do
         send context $ do
-                (width,height) <- size
-                clearRect (0,0,width,height)
+                clearRect (0,0,width context,height context)
                 beginPath()
                 save()
-                translate (width / 2,height / 2)
+                translate (width context / 2,height context / 2)
                 rotate (pi * n)
                 beginPath()
                 moveTo(-100,-100)

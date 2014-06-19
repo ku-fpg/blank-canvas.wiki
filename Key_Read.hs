@@ -19,8 +19,7 @@ main = blankCanvas 3000 { events = ["keyup","keydown"] } $ \ context -> loop con
 
 loop context state = do
         send context $ do
-                (width,height) <- size
-                clearRect (0,0,width,height)
+                clearRect (0,0,width context,height context)
                 lineWidth 1
                 strokeStyle "red"
                 font "30pt Calibri"
