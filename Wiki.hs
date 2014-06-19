@@ -27,6 +27,8 @@ snapShot context fileName = do
 
                 tempCanvas <- newCanvas (round (width context + 20),round (height context + 20))
 
+		top <- myContext
+
                 with tempCanvas $ do
                         -- print a border, because we can (looks better in wiki)
 
