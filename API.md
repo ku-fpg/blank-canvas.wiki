@@ -23,9 +23,9 @@ Specifically, here are the main `Canvas` monadic functions, in both JavaScript a
 
 There is also a Haskell-side raw image format.
 
-| Datatypes |  Producer                        | Consumer     | Notes    |
-|-----------|----------------------------------|--------------|----------|
-| ImageData | createImageData<BR> getImageData | putImageData | An unsigned byte 'Vector' of raw image data |
+| Datatypes |  Producer    | Consumer     | Notes    |
+|-----------|--------------|--------------|----------|
+| ImageData | getImageData | putImageData | An unsigned byte 'Vector' of raw image data |
 
 ###### Style Types (drawing style)
 
@@ -211,17 +211,10 @@ Note that **addColorStop** is in the `Canvas` monad, and takes `CanvasGradient` 
 |----------------------|----------------------------|
 | **createImageData**(float sw, float sh) | (Int, Int) -> ImageData |
 | **createImageData**(ImageData imagedata) | *(Not needed; Haskell values are immutable)* |
-| **getImageData**(float sx, float sy, float sw, float sh) | (Float, Float, Float, Float) -> Canvas ImageData |
+| **getImageData**(float sx, float sy, float sw, float sh) | *Use ImageData constructor* |
 | **putImageData**(ImageData imagedata,float dx, float dy,[Optional] float dirtyX, float dirtyY , float dirtyWidth, float dirtyHeight) | (ImageData, [Float]) -> Canvas () |
 
-Note that **createImageData** does *not* use the `Canvas` monad, because the `ImageData` lives on the Haskell side.
-
-
-| ImageData Attributes      | Haskell Type               |
-|----------------------|----------------------------|
-| **width** unsigned long  | width :: (Image a, Num b) => a -> b -- or pattern matching |
-| **height** unsigned long | height :: (Image a, Num b) => a -> b -- or pattern matching |
-| **data** CanvasPixelArray | .. use pattern matching on ImageData .. |
+Note that **createImageData** does *not* use the `Canvas` monad, because the `ImageData` lives on the Haskell side, and `ImageData` is a transparent datatype.
 
     data ImageData = ImageData !Int !Int !(Vector Word8) deriving (Show, Eq, Ord)
 
@@ -232,7 +225,7 @@ Note that **createImageData** does *not* use the `Canvas` monad, because the `Im
 | **new Image**() | Text -> Canvas CanvasImage |newCanvas :: (Int, Int) -> Canvas CanvasImage |
 | **document.createElement('canvas')** | newCanvas :: (Int, Int) -> Canvas CanvasContext |
 | | with :: CanvasContext -> Canvas a -> Canvas a |
-| | myContext :: Canvas CanvasContext |
+| | myCanvasContext :: Canvas CanvasContext |
 
 
 
