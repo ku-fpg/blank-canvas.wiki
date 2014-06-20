@@ -1,5 +1,6 @@
-
 [[images/Text_Wrap.png]]
+
+<img src="https://github.com/ku-fpg/blank-canvas/wiki/images/Text_Wrap@2x.png" width="299"/>
 
 ````Haskell
 {-# LANGUAGE OverloadedStrings #-}
