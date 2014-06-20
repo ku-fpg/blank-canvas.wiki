@@ -16,11 +16,12 @@ import System.Directory
 
 -- to clean: rm images/*png images/*gif examples/*hs
 
-movies = ["Rotating_Square","Tic_Tac_Toe","Bounce","Key_Read","Square"]
+movies = [] -- ["Rotating_Square","Tic_Tac_Toe","Bounce","Key_Read","Square"]
 
 examples = ["Red_Line","Favicon"]
 
-tutorial = ["Line", "Line_Width", "Line_Color", "Line_Cap"] 
+tutorial = take 0 $
+   	   ["Line", "Line_Width", "Line_Color", "Line_Cap"] 
         ++ ["Arc","Quadratic_Curve","Bezier_Curve"]
         ++ ["Path","Line_Join","Rounded_Corners"]
         ++ ["Custom_Shape","Rectangle","Circle","Semicircle"]

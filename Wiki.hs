@@ -20,6 +20,9 @@ import System.Posix.Process
 import System.Process
 import Control.Concurrent.STM
 import System.IO.Unsafe
+import Trace.Hpc.Reflect
+import Trace.Hpc.Tix
+import Data.List (isInfixOf)
 
 snapShot :: DeviceContext -> FilePath -> IO ()
 snapShot context fileName = do
@@ -76,6 +79,10 @@ wiki = id
 
 close :: DeviceContext -> IO ()
 close context = do
+        n <- getPOSIXTime                
+        Tix tix <- examineTix
+	let tix' = filter (\ t -> not ("Paths_" `isInfixOf` tixModuleName t)) tix
+        writeFile ("tix/tix_" ++ printf "_%013d" (floor (fromRational (toRational n) * 1000) :: Integer) ++ ".tix") $ show $ Tix tix'
         print "dieing"
         p <- getProcessID 
         callProcess "kill" [show p]
