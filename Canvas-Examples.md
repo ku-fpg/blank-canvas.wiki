@@ -5,7 +5,7 @@ Unless otherwise indicated, this part of the tutorial follows the [HTML5 tutoria
  * [[Line Width]]
  * [[Line Color]]
  * [[Line Cap]]
- * [[Miter_Limit]] (from [mozilla tutorial](https://developer.mozilla.org/en-US/docs/Web/Guide/HTML/Canvas_tutorial/Applying_styles_and_colors)
+ * [[Miter_Limit]] (from [mozilla tutorial](https://developer.mozilla.org/en-US/docs/Web/Guide/HTML/Canvas_tutorial/Applying_styles_and_colors))
 
 ### Curves
  * [[Arc]]
