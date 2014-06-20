@@ -1,3 +1,5 @@
+[[images/Grayscale.png]]
+
 ````Haskell
 {-# LANGUAGE OverloadedStrings #-}
 module Main where
