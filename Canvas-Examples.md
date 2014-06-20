@@ -9,7 +9,7 @@ Unless otherwise indicated, this part of the tutorial follows the [HTML5 tutoria
 licensed under [CC-BY-SA 2.5](http://creativecommons.org/licenses/by-sa/2.5/), transliterated into Haskell).
 
 ### Curves
- * [[Arc]]
+ * [[Arc]] (updated to use 2 arcs, to illustrate the final boolean argument)
  * [[Quadratic Curve]]
  * [[Bezier Curve]]
 
