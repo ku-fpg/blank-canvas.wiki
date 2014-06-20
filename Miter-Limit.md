@@ -1,4 +1,4 @@
-[[images/Miter_Limit.md]]
+[[images/Miter_Limit.png]]
 
 ````Haskell
 {-# LANGUAGE OverloadedStrings #-}
