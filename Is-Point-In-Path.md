@@ -1,3 +1,5 @@
+[[images/Is_Point_In_Path.png]]
+
 ````Haskell
 {-# LANGUAGE OverloadedStrings #-}
 module Main where
