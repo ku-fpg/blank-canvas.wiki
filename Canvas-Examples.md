@@ -43,7 +43,7 @@ licensed under [CC-BY-SA 2.5](http://creativecommons.org/licenses/by-sa/2.5/), t
  * [[Text Align]]
  * [[Text Baseline]]
  * [[Text Metrics]]
- * [[Text Wrap]]
+ * [[Text Wrap]] (updated to handle high-res via devicePixelRatio)
 
 ### Transformations
  * [[Translate Transform]]
