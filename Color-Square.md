@@ -8,7 +8,7 @@ import Graphics.Blank
 import qualified Data.Vector.Unboxed as V
 import Data.Vector.Unboxed (Vector)
 
-main = blankCanvas 3000 { static= ["images/House.jpg"], debug = False } $ \ context -> do
+main = blankCanvas 3000 $ \ context -> do
     let v = V.fromList
           $ concat
           $ [ [r,g,0,255]
