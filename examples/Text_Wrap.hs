@@ -12,7 +12,6 @@ main = blankCanvas 3000 $ \ context -> do
         fillStyle "#000"
         let maxWidth = 400 * r
         wrapText 0 (Text.words message) ((width context - maxWidth) / 2) 60 maxWidth (25 * r)
-    let ex = if r > 1.5 then "@2x" else ""
     where
 
         message = "All the world's a stage, and all the men and women merely players. " <>
