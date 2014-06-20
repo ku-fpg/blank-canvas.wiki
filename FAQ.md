@@ -10,6 +10,11 @@ Further, you can set up a password-based authentication, using the **middleware*
 and the authentication in `module Network.Wai.Middleware.HttpAuth`, in the **wai-extra** package,
 <http://hackage.haskell.org/package/wai-extra>.
 
+## Do you think blank-canvas would work with WebGL, for rich & fast graphics?
+
+blank-canvas is a reflection of the standard (2D) HTML5 canvas. So no. 
+But it should be possible to translate the ideas. blank-WebGL, anyone?
+
 
 
 
