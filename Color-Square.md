@@ -1,3 +1,5 @@
+[[images/Color_Square.png]]
+
 ````Haskell
 {-# LANGUAGE OverloadedStrings #-}
 module Main where
