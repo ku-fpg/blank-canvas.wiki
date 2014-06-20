@@ -17,6 +17,7 @@ licensed under [CC-BY-SA 2.5](http://creativecommons.org/licenses/by-sa/2.5/), t
  * [[Path]]
  * [[Line Join]]
  * [[Rounded Corners]]
+ * [[Is Point In Path]] (our own example)
 
 ### Shapes
  * [[Custom Shape]]
