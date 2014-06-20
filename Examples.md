@@ -10,4 +10,6 @@ See also [[Canvas Tutorial]] which has many smaller examples that systematically
  * [[Key Read]] :cinema:
  * [[Square]] :cinema: 
  * [[Favicon]], the favicon for blank-canvas
+ * [[Color Square]]
+
 
