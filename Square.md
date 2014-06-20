@@ -8,8 +8,7 @@ import Graphics.Blank
 
 main = blankCanvas 3000 { events = ["mousedown"] } $ \ context -> do
           let loop (x,y) (color:colors) = do
-                send context $ do
-                        save()
+                send context $ saveRestore $ do
                         translate (x,y)
                         beginPath()
                         moveTo(-100,-100)
@@ -20,7 +19,6 @@ main = blankCanvas 3000 { events = ["mousedown"] } $ \ context -> do
                         lineWidth 10
                         strokeStyle color
                         stroke()
-                        restore()
 
 
 
