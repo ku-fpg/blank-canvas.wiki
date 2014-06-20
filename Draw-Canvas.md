@@ -1,3 +1,5 @@
+[[images/Draw_Canvas.png]]
+
 ````Haskell
 {-# LANGUAGE OverloadedStrings #-}
 module Main where
