@@ -1,0 +1,17 @@
+name:                blank-canvas-wiki
+version:             0.4.0
+license:             BSD3
+license-file:        LICENSE
+author:              Andy Gill
+maintainer:          andygill@ku.edu
+category:            Testing
+build-type:          Simple
+cabal-version:       >=1.10
+
+executable blank-canvas-wiki
+  main-is:             Shake.hs
+  -- other-modules:       
+  other-extensions:    OverloadedStrings
+  build-depends:       base >=4.7 && <4.8, shake >=0.13 && <0.14, process >=1.2 && <1.3, directory >=1.2 && <1.3, blank-canvas >=0.4 && <0.5, time >=1.4 && <1.5, stm >=2.4 && <2.5, vector >=0.10 && <0.11, text >=1.1 && <1.2, containers >=0.5 && <0.6
+  -- hs-source-dirs:      
+  default-language:    Haskell2010
