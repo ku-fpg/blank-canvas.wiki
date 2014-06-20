@@ -36,6 +36,8 @@ licensed under [CC-BY-SA 2.5](http://creativecommons.org/licenses/by-sa/2.5/), t
  * [[Image Size]]
  * [[Image Crop]]
  * [[Image Loader]]
+ * [[Draw Canvas]] (our own example)
+ * [[Draw Device]] (our own example)
 
 ### Text
  * [[Font Size and Style]]
