@@ -50,6 +50,7 @@ licensed under [CC-BY-SA 2.5](http://creativecommons.org/licenses/by-sa/2.5/), t
 ### Composites
 
 ### Image Data & URLs
+ * [[Grayscale]]
  * [[Get Image Data URL]]
  * [[Load Image Data URL]]
 
