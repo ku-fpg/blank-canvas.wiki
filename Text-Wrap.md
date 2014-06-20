@@ -2,7 +2,7 @@
 
 And the retina version:
 
-<img src="https://github.com/ku-fpg/blank-canvas/wiki/images/Text_Wrap@2x.png" width="299"/>
+<img src="https://github.com/ku-fpg/blank-canvas/wiki/images/Text_Wrap@2x.png" width="598"/>
 
 ````Haskell
 {-# LANGUAGE OverloadedStrings #-}
