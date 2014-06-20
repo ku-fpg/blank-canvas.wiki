@@ -46,6 +46,10 @@ licensed under [CC-BY-SA 2.5](http://creativecommons.org/licenses/by-sa/2.5/), t
  * [[Text Wrap]]
 
 ### Transformations
+ * [[Translate Transform]]
+ * [[Scale Transform]]
+ * [[Rotate Transform]]
+ * [[Custom Transform]]
 
 ### Composites
 
