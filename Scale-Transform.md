@@ -1,3 +1,5 @@
+[[images/Scale_Transform.png]]
+
 ````Haskell
 {-# LANGUAGE OverloadedStrings #-}
 module Main where
