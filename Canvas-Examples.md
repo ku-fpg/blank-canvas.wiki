@@ -1,10 +1,11 @@
-This part of the tutorial follows the [HTML5 tutorials](http://www.html5canvastutorials.com/), with kind permission of Eric Rowell. The examples from Eric's tutorial have been transliterated into Haskell.
+Unless otherwise indicated, this part of the tutorial follows the [HTML5 tutorials](http://www.html5canvastutorials.com/), with kind permission of Eric Rowell, with the examples from Eric's tutorial transliterated into Haskell.
 
 ### Lines
  * [[Line]] 
  * [[Line Width]]
  * [[Line Color]]
  * [[Line Cap]]
+ * [[Miter_Limit]] (from [mozilla tutorial](https://developer.mozilla.org/en-US/docs/Web/Guide/HTML/Canvas_tutorial/Applying_styles_and_colors)
 
 ### Curves
  * [[Arc]]
