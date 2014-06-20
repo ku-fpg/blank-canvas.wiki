@@ -1,3 +1,5 @@
+[[images/Miter_Limit.md]]
+
 ````Haskell
 {-# LANGUAGE OverloadedStrings #-}
 module Main where
