@@ -6,7 +6,8 @@ There are a number of applications and libraries that use blank-canvas as their 
  * diagrams-canvas - Backend of diagrams that generates Canvas structures.
 
 ### Applications
+ * blank-canvas-mark - benchmarking blank-canvas
 
-(None on hackage yet.)
+(And others not on hackage yet.)
 
 
