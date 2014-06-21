@@ -8,6 +8,7 @@ import Graphics.Blank
 import Data.Time.Clock
 import Control.Concurrent
 import Control.Concurrent.STM
+import Data.Text(Text)
 
 main :: IO ()
 main = blankCanvas 3000 { events = ["mousedown"] } $ go
