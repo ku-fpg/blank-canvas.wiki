@@ -39,7 +39,7 @@ For more details about this example, see [[Red Line]].
 | [[API]] | Discussion of API, compared with the original JavaScript API |
 | [[Canvas Examples]] | Transliterated from http://www.html5canvastutorials.com/ into Haskell and blank-canvas, with kind permission of Eric Rowell, author of the JavaScript HTML5 Canvas Tutorial. |
 | [[FAQ]] | F.A.Q. |
-| [[Blank Canvas Applications and Libraries|Applications and Libraries]] | Applications and libraries that build on blank-canvas |
+| [[Applications and Libraries|Blank Canvas Applications and Libraries]] | Applications and libraries that build on blank-canvas |
 
 #### Other Links
 
