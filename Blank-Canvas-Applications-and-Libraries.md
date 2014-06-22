@@ -4,7 +4,7 @@ There are a number of applications and libraries that use blank-canvas as their 
 
 | Library            | Description |
 |--------------------|-------------|
-| blank-yampa        | Plugin for Yampa that uses blank-canvas |
+| [yampa-canvas](https://github.com/ku-fpg/yampa-canvas) | Plugin for Yampa that uses blank-canvas |
 | story-board        | Slide package using blank canvas to display images |
 | diagrams-canvas    | Backend of diagrams that generates Canvas structures |
 
