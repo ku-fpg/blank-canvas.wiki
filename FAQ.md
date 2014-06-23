@@ -15,7 +15,9 @@ and the authentication in `module Network.Wai.Middleware.HttpAuth`, in the **wai
 blank-canvas is a reflection of the standard (2D) HTML5 canvas. So no. 
 But it should be possible to translate the ideas. blank-WebGL, anyone?
 
+### How did you generated this wiki?
 
+Using a [Shake](https://hackage.haskell.org/package/shake) script, or course. Even the wiki's on github are version controlled.
 
 
 
