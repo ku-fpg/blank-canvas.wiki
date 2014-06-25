@@ -8,6 +8,7 @@ Channels would reduce need to wait for Canvas to finish
     getChan :: Chan a -> STM a
 
 Many things could be returned in parallel.
+
     sends :: DeviceContext -> [Canvas a] -> IO [a]
 
 Optimizations
