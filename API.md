@@ -38,7 +38,7 @@ class Style is used by **strokeStyle** and **fillStyle**.
 | Text	                  | *"literal string"* | **"red"** is monochromatic style      |
 
 Note that the monomorphic versions of **strokeStyle** and **fillStyle**
-are imported by default (only work with Text);
+are *not* imported by default (only work with Text);
 you need to import Graphics.Blank.Style to get the overloaded versions.
 
 ### Canvas element
