@@ -4,3 +4,4 @@ dist/
 .shake.*
 *#
 .hpc/
+cabal.sandbox.config
