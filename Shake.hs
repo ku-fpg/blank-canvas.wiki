@@ -31,6 +31,7 @@ tutorial = ["Line", "Line_Width", "Line_Color", "Line_Cap","Miter_Limit"]
 	++ ["Translate_Transform","Scale_Transform","Rotate_Transform","Custom_Transform"]
         ++ ["Shadow","Global_Alpha","Clipping_Region","Global_Composite_Operations"]
         ++ ["Grayscale","Get_Image_Data_URL","Load_Image_Data_URL"]
+	++ ["Load_Image_Data_URL_2","Load_Image_Data_URL_3"]
 
 wiki_dir = "."
 
