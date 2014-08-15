@@ -1,5 +1,5 @@
 #### [[Home]]    
-##### [[Examples]] 
+##### [[First Examples]] 
 ##### [[Installation]]
 ##### [[API]] 
 ##### [[Canvas Examples]]
