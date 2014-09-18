@@ -60,6 +60,5 @@ licensed under [CC-BY-SA 2.5](http://creativecommons.org/licenses/by-sa/2.5/), t
  * [[Grayscale]]
  * [[Get Image Data URL]]
  * [[Load Image Data URL]]
- * [[Load Image Data URL 2]] (new in 0.5.*)
- * [[Load Image Data URL 3]] (new in 0.5.*)
+ * [[Load Image Data URL 2]]
 
