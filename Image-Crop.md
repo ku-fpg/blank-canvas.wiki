@@ -7,7 +7,7 @@ module Main where
 
 import Graphics.Blank
 
-main = blankCanvas 3000 { static = ["images/Haskell.jpg"], debug = True } $ \ context -> do
+main = blankCanvas 3000 $ \ context -> do
     send context $ do
         img <- newImage "/images/Haskell.jpg"
         drawImage(img,[150,0,150,150,50,50,150,200])
