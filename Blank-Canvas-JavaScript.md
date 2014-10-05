@@ -21,7 +21,7 @@ bcObj also contains the following methods
 
 `k`, the last argument, is the continuation.
 
-## Client/Sever Usage
+## Example Code
 
 Most code is straight line. For example
 
@@ -31,7 +31,20 @@ Most code is straight line. For example
 
 Translates to
 
-   function(bc) { ...; bc.canvas[0].moveTo(100,200); ... }
+    function(bc) { ...; bc.canvas[0].moveTo(100,200); ... }
+
+The interesting things happen when the BlankCanvas API has a non-() return value.
+
+There are two cases, client-side things, and generator/server-side things.
+
+#### Client-specific answers
+
+
+#### Generator-specific answers
+
+
+
+## Client/Sever Usage
 
 ## Stand Alone Usage
 
