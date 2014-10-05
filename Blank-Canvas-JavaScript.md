@@ -1,5 +1,14 @@
 Blank Canvas can be used to generate JavaScript for use outside the direct interaction. We try share *generated* code idioms between the server/client model, and the stand alone model.
 
+| Definition     | Meaning |
+|----------------|---------|
+| Client-side    | Code executing a JavaScript engine |
+| Server-side    | Code executing on a Haskell process |
+| Generator-side | Part of the code-generation phase |
+| Offline        | Something done before a computation starts |
+
+Generator-side can be Server-side, or Offline.
+
 We generate:
 
     "function(bcObj) { .. } "
