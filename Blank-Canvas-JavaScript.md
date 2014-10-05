@@ -21,6 +21,20 @@ bcObj also contains the following methods
 
 `k`, the last argument, is the continuation.
 
+## Client/Sever Usage
+
+Most code is straight line. For example
+
+    ...
+    moveTo(100,200)
+    ...
+
+Translates to
+
+   function(bc) { ...; bc.canvas[0].moveTo(100,200); ... }
+
+## Stand Alone Usage
+
 
 
 
