@@ -52,6 +52,12 @@ The interesting things happen when the BlankCanvas API has a non-() return value
 
 There are two cases, client-side things, and generator/server-side things.
 
+Consider `createLinearGradient`
+
+    CanvasGradient createLinearGradient(...)
+
+Because CanvasGradient is abstract, we can use it as a handle into the `gradients` array in bc, and allocate the location at code generation time. (Hmm, this assumes non-reentrancy)
+
 Consider `isPointInPath`
 
     boolean isPointInPath(float x, float y)
@@ -66,7 +72,14 @@ For online-generated code, methods like `isPointInPath` will always be last.
 
 Q: how will the result be communicated? Via a continuation? Via a return (this would not allow having built-in delays for things like loading images.)
 
+#### Offline specific answers
+
+It is not directly possible to generate ``isPointInPath` in Offline specific mode.
+
+(About the handle/control flow version, that does allow it)
+
 ## Client/Sever Usage
+
 
 ## Stand Alone Usage
 
