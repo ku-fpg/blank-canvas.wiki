@@ -6,7 +6,14 @@ We generate:
 
 bcObj is a JavaScript object that contains the following values.
 
- * contexts[]  -- The are all the available contexts, contexts[0] is the default/start
+Arrays:
+
+ * canvas[]  -- The are all the available contexts, contexts[0] is the default/start
+ * images[]  --
+ * gradients --
+ * patterns --
+
+Q: how do we allocate the specific elements? Client (dynamic) or Server (static)?
 
 bcObj also contains the following methods
 
