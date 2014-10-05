@@ -1,4 +1,4 @@
-Blank Canvas can be used to generate JavaScript for use outside the direct interaction.
+Blank Canvas can be used to generate JavaScript for use outside the direct interaction. We try share *generated* code idioms between the server/client model, and the stand alone model.
 
 We generate:
 
