@@ -52,17 +52,19 @@ The interesting things happen when the BlankCanvas API has a non-() return value
 
 There are two cases, client-side things, and generator/server-side things.
 
-#### Client-specific answers
-
 Consider `isPointInPath`
 
     boolean isPointInPath(float x, float y)
 
-This is a computation that must be performed on the client, and reply that must be returned to the server.
+This is a computation that must be performed on the client, and:
+ * In Online mode, the reply that must be returned to the server; and
+ * In Offline mode, the reply must be passed somehow to the next command (which is an open-ish problem.)
 
-#### Generator-specific answers
+#### Online specific answers
 
+For online-generated code, methods like `isPointInPath` will always be last.
 
+Q: how will the result be communicated? Via a continuation? Via a return (this would not allow having built-in delays for things like loading images.)
 
 ## Client/Sever Usage
 
