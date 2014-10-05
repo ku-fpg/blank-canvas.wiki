@@ -5,15 +5,21 @@ Blank Canvas can be used to generate JavaScript for use outside the direct inter
 | Client-side    | Code executing a JavaScript engine |
 | Server-side    | Code executing on a Haskell process |
 | Generator-side | Part of the code-generation phase |
-| Offline        | Something done before a computation starts |
+| Offline        | Client-side + pre-generated code |
+| Online         | Client-side + Server-side together |
 
-Generator-side can be Server-side, or Offline.
+So, we have two modes, *Online*, where the code is generated
+on the fly, and *Offline*, where we pre-compute blocks of JavaScript.
+We have to be careful, so that the blocks of code cooperate 
+within there own mode.
 
-We generate:
+## Top-level code
 
-    "function(bcObj) { .. } "
+As a top-level concern, we generate code of the form:
 
-bcObj is a JavaScript object that contains the following values.
+    "function(bc) { .. } "
+
+bc is a JavaScript object that contains the following values.
 
 Arrays:
 
@@ -24,7 +30,7 @@ Arrays:
 
 Q: how do we allocate the specific elements? Client (dynamic) or Server (static)?
 
-bcObj also contains the following methods
+bc also contains the following methods
 
  * getImage(String url, Function k) { .. }
 
