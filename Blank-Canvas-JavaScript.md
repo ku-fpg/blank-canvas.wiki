@@ -39,6 +39,11 @@ There are two cases, client-side things, and generator/server-side things.
 
 #### Client-specific answers
 
+Consider `isPointInPath`
+
+    boolean isPointInPath(float x, float y)
+
+This is a computation that must be performed on the client, and reply that must be returned to the server.
 
 #### Generator-specific answers
 
