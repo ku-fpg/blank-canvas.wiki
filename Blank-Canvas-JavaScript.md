@@ -74,12 +74,13 @@ Q: how will the result be communicated? Via a continuation? Via a return (this w
 
 #### Offline specific answers
 
-It is not directly possible to generate ``isPointInPath` in Offline specific mode.
+It is not directly possible to generate `isPointInPath` in Offline specific mode.
 
 (About the handle/control flow version, that does allow it)
 
 ## Client/Sever Usage
 
+    function(bc,k) { ...; return k(bc.canvas[0].isPointOnPath()); }
 
 ## Stand Alone Usage
 
