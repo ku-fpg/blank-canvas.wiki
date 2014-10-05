@@ -84,6 +84,32 @@ It is not directly possible to generate `isPointInPath` in Offline specific mode
 
 ## Stand Alone Usage
 
+## Images!
+
+Images are tricky. They take time to load, and you might want to do other things while waiting.
+Blank Canvas has the simple "wait till loaded" model. We can improve on this in various ways.
+For now, we continue to wait for the result.
+
+    // Client-side allocation
+    function(bc,k) { 
+      ...; 
+      var img = new Image(...); 
+      ix = bc.images.push(img); 
+      img.onload = function() { k(ix); } 
+    }
+
+    // Server-side allocation; can do things after the allocation
+    function(bc,k) { 
+      ...; 
+      var img = new Image(...); 
+      var ix = <<PREALLOCATED LOCATION>>;
+      bc.images[ix] = img; 
+      img.onload = function() { 
+          // ix is in scope, and can be used
+          ...
+          ((Code AFTER newImage))
+    }
+
 
 
 
