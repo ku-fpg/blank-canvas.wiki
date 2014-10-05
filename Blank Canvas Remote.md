@@ -17,11 +17,17 @@ The idea is that *all* commands that return values return Remote values.
 
 Then we have some commands that operate over `Remote`
 
-````
+````.Haskell
     get :: Remote a -> Canvas a
     pure :: a -> Remote a
 ````
 
+And then we can add some control flow commands.
+
+````.Haskell
+   ifB :: (Remote Bool) -> Canvas (Remote a) -> Canvas (Remote a) -> Canvas (Remote a)
+   whileB :: 
+````
 
 
 
