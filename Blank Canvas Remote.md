@@ -29,6 +29,8 @@ And then we can add some control flow commands.
    whileB :: a -> (Remote a -> Remote Bool) -> (Remote a -> Canvas (Remote a)) -> Canvas (Remote a)
 ````
 
+This might also help us support `requestAnimationFrame`.
+
 
 
 
