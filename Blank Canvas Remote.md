@@ -26,7 +26,7 @@ And then we can add some control flow commands.
 
 ````.Haskell
    ifB :: (Remote Bool) -> Canvas (Remote a) -> Canvas (Remote a) -> Canvas (Remote a)
-   whileB :: 
+   whileB :: a -> (Remote a -> Remote Bool) -> (Remote a -> Canvas (Remote a)) -> Canvas (Remote a)
 ````
 
 
