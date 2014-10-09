@@ -3,6 +3,7 @@ module Main where
 
 import Graphics.Blank                     -- import the blank canvas
 
+main :: IO ()
 main = blankCanvas 3000 $ \ context -> do -- start blank canvas on port 3000
         send context $ do                 -- send commands to this specific context
 

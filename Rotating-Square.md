@@ -11,8 +11,8 @@ This example shows how to do basic animations.
 {-# LANGUAGE OverloadedStrings #-}
 module Main where
 
-import Graphics.Blank
 import Control.Concurrent
+import Graphics.Blank
 
 main :: IO ()
 main = blankCanvas 3000 $ flip loop 0

@@ -7,10 +7,8 @@ In 0.5.* and above, we can create the data URL directly from the contents.
 module Main where
 
 import Graphics.Blank
-import qualified Data.Text as Text
-import qualified Data.Text.IO as Text.IO
 
-
+main :: IO ()
 main = blankCanvas 3000 $ \ context -> do
     url <- readDataURL "image/jpeg" "images/Haskell.jpg"
     send context $ do

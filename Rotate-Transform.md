@@ -6,6 +6,7 @@ module Main where
 
 import Graphics.Blank
 
+main :: IO ()
 main = blankCanvas 3000 $ \ context -> do
     send context $ do
         let rectWidth = 150;

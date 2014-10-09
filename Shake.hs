@@ -1,48 +1,57 @@
 -- Shake Generator for wiki pages
+{-# LANGUAGE CPP #-}
+module Main where
 
-import Development.Shake hiding (doesFileExist)
+import           Control.Concurrent
+
+import           Data.Char
+import           Data.List
+
 import qualified Development.Shake as Shake
-import qualified Development.Shake.Command as Command
-import Development.Shake.FilePath
-import System.Process
-import System.Directory (removeFile)
-import qualified System.Directory as Dir
-import System.Environment
-import System.IO
-import Data.List
-import Control.Concurrent
-import Data.Char
-import System.Directory
+import           Development.Shake hiding (doesFileExist)
+import           Development.Shake.FilePath
+
+import           System.Directory
+import           System.Environment
+import           System.IO
+import           System.Process
 
 -- to clean: rm images/*png images/*gif examples/*hs
+-- */
 
+movies :: [String]
 movies = ["Rotating_Square","Tic_Tac_Toe","Bounce","Key_Read","Square"]
 
+examples :: [String]
 examples = ["Red_Line","Favicon"]
-	++ ["Color_Square"] 
+        ++ ["Color_Square"] 
 
+tutorial :: [String]
 tutorial = ["Line", "Line_Width", "Line_Color", "Line_Cap","Miter_Limit"]
         ++ ["Arc","Quadratic_Curve","Bezier_Curve"]
         ++ ["Path","Line_Join","Rounded_Corners","Is_Point_In_Path"]
         ++ ["Custom_Shape","Rectangle","Circle","Semicircle"]
-	++ ["Color_Fill","Linear_Gradient","Radial_Gradient","Pattern"]
-	++ ["Draw_Image","Image_Size","Image_Crop","Image_Loader", "Draw_Canvas", "Draw_Device"]
+        ++ ["Color_Fill","Linear_Gradient","Radial_Gradient","Pattern"]
+        ++ ["Draw_Image","Image_Size","Image_Crop","Image_Loader", "Draw_Canvas", "Draw_Device"]
         ++ ["Font_Size_and_Style","Text_Color","Text_Stroke","Text_Align","Text_Baseline","Text_Metrics","Text_Wrap"]
-	++ ["Translate_Transform","Scale_Transform","Rotate_Transform","Custom_Transform"]
+        ++ ["Translate_Transform","Scale_Transform","Rotate_Transform","Custom_Transform"]
         ++ ["Shadow","Global_Alpha","Clipping_Region","Global_Composite_Operations"]
         ++ ["Grayscale","Get_Image_Data_URL","Load_Image_Data_URL"]
-	++ ["Load_Image_Data_URL_2"]
+        ++ ["Load_Image_Data_URL_2"]
 
+wiki_dir :: String
 wiki_dir = "."
 
+toMinus :: String -> String
 toMinus = map (\ c -> if c == '_' then '-' else c) 
 
+main :: IO ()
 main = do args <- getArgs
           main2 args
 
-
+main2 :: [String] -> IO ()
 main2 ["clean"] = do 
-        createProcess $ shell "rm images/*.png images/*.gif examples/*.hs"
+        _ <- createProcess $ shell "rm images/*.png images/*.gif examples/*.hs"
         return ()
         
 main2 args = shakeArgs shakeOptions $ do
@@ -76,7 +85,7 @@ main2 args = shakeArgs shakeOptions $ do
                  _ -> (512,384)
               | ln <- lines txt 
               , "import Wiki" `isPrefixOf` ln
-              ] ++ [(512,384)]
+              ] ++ [(512,384) :: (Int, Int)]
 
 
         sequence_ [
@@ -85,11 +94,16 @@ main2 args = shakeArgs shakeOptions $ do
 
                  -- wait a second, for things to start
                 liftIO $ threadDelay (1 * 1000 * 1000)
-
+                
+#if defined(darwin_HOST_OS)
                 command_ [] "/usr/bin/open" 
-                                       ["-a"
+                                       ["-a",
                                        ,"/Applications/Google Chrome.app"
                                        ,"http://localhost:3000/?height=" ++ show (h) ++ "&width=" ++ show (w) ++ hd]
+#else
+                -- TODO: Figure out what Windows/MinTTY uses
+                command_ [] "/usr/bin/xdg-open" ["http://localhost:3000/?height=" ++ show (h) ++ "&width=" ++ show (w) ++ hd]
+#endif
                  -- wait for haskell program to stop
                 liftIO $ waitForProcess ghc | hd <- [("")] ++ if nm == "Text_Wrap" then [("&hd")] else [] ]
         return ()
@@ -119,8 +133,8 @@ main2 args = shakeArgs shakeOptions $ do
         txts <- liftIO $ if b then do
                         h <- openFile out ReadMode
                         let loop = do
-                       	     b <- hIsEOF h 
-                	     if b
+                       	     b' <- hIsEOF h 
+                	     if b'
                 	     then return []
                 	     else do
                     	   	ln <- hGetLine h
@@ -151,10 +165,10 @@ main2 args = shakeArgs shakeOptions $ do
 
         writeFileChanged out new
 
-
-untabify n [] = []
+untabify :: Int -> String -> String
+untabify _ [] = []
 untabify n (c:cs) | c == '\t' = let t = 8 - n `mod` 8 in take t (cycle " ") ++ untabify (n + t) cs
                   | otherwise = c : untabify (n + 1) cs 
 
- 
+code_header :: String
 code_header = "````Haskell"

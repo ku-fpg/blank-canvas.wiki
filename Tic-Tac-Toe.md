@@ -6,11 +6,18 @@ Tic-tac-toe is a game of turns. Here, we implement it in **blank-canvas**.
 {-# LANGUAGE OverloadedStrings #-}
 module Main where
 
-import Graphics.Blank
-import Data.Map (Map)
-import qualified Data.Map as Map
-import Debug.Trace
 
+import qualified Data.Map as Map
+import           Data.Map (Map)
+import           Data.Text (Text)
+
+-- import           Debug.Trace
+
+import           Graphics.Blank
+
+import           Wiki -- (512,384)
+
+main :: IO ()
 main = blankCanvas 3000 { events = ["mousedown"] } $ \ context -> loop context Map.empty X
 
 data XO = X | O  deriving (Eq,Ord,Show)
@@ -59,6 +66,11 @@ loop context board turn = do
                 where r = round (x * 3.3333)
 
 
+              eMetaKey = False
+            , ePageXY = return $ press
+            , eType = "keypress"
+            , eWhich = Nothing
+        }
         event <- wait context
 
 
@@ -75,7 +87,7 @@ loop context board turn = do
                                                     -- already something here
                                            Just _ -> loop context board turn
 
-
+xColor, oColor, boardColor :: Text
 xColor = "#ff0000"
 oColor = "#00a000"
 boardColor = "#000080"
