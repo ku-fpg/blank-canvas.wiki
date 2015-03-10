@@ -10,7 +10,6 @@ import           Data.Text (Text)
 
 import           Graphics.Blank
 
-import           Wiki -- (512,384)
 
 main :: IO ()
 main = blankCanvas 3000 { events = ["mousedown"] } $ \ context -> loop context Map.empty X

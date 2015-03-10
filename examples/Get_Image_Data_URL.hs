@@ -3,7 +3,6 @@ module Main where
 
 import qualified Data.Text as Text
 import           Graphics.Blank
-import           Wiki -- (578,350)
 
 main :: IO ()
 main = blankCanvas 3000 $ \ context -> do

@@ -9,7 +9,6 @@ import           Data.Monoid ((<>))
 import qualified Data.Text as Text
 -- import           Debug.Trace
 import           Graphics.Blank
-import           Wiki -- (512,200)
 
 data State = State
         { keys :: [Int]    -- key *codes* for pressed keys

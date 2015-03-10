@@ -9,7 +9,6 @@ module Main where
 import qualified Data.Text.IO as Text.IO
 import           Graphics.Blank
 import           Paths_wiki_suite
-import           Wiki -- (578,200)
 
 main :: IO ()
 main = do

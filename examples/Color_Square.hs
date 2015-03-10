@@ -3,7 +3,6 @@ module Main where
 
 import qualified Data.Vector.Unboxed as V
 import           Graphics.Blank
-import           Wiki -- (300,300)
 
 main :: IO ()
 main = blankCanvas 3000 $ \ context -> do
