@@ -7,7 +7,6 @@ module Main where
 import qualified Data.Vector.Unboxed as V
 import           Graphics.Blank
 import           Paths_wiki_suite
-import           Wiki -- (578,400)
 
 main :: IO ()
 main = do
