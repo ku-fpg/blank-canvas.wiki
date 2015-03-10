@@ -55,6 +55,7 @@ licensed under [CC-BY-SA 2.5](http://creativecommons.org/licenses/by-sa/2.5/), t
  * [[Custom Transform]]
 
 ### Composites
+ * [[Global Composite Operations]]
 
 ### Image Data & URLs
  * [[Grayscale]]
