@@ -84,7 +84,7 @@ main2 args = shakeArgs shakeOptions $ do
                  [_,_,_,n] -> read n
                  _ -> (512,384)
               | ln <- lines txt 
-              , "import Wiki" `isPrefixOf` ln
+              , "import" `isPrefixOf` ln && "Wiki" `isInfixOf` ln
               ] ++ [(512,384) :: (Int, Int)]
 
 
@@ -97,7 +97,7 @@ main2 args = shakeArgs shakeOptions $ do
                 
 #if defined(darwin_HOST_OS)
                 command_ [] "/usr/bin/open" 
-                                       ["-a",
+                                       ["-a"
                                        ,"/Applications/Google Chrome.app"
                                        ,"http://localhost:3000/?height=" ++ show (h) ++ "&width=" ++ show (w) ++ hd]
 #else
@@ -122,7 +122,7 @@ main2 args = shakeArgs shakeOptions $ do
 		  else ln
                 | ln <- lines txt 
                 , not ("wiki $" `isInfixOf` ln)         -- remove the wiki stuff
-                , not ("import Wiki" `isPrefixOf` ln)
+                , not ("import" `isPrefixOf` ln && "Wiki" `isInfixOf` ln)
                 ]
 
         writeFileChanged out (unlines $ map (untabify 0) new)
@@ -157,9 +157,9 @@ main2 args = shakeArgs shakeOptions $ do
         let new = unlines $
                        [ t | t <- textToKeep 
                        ] ++
-                       ["````Haskell"] ++
+                       [code_header] ++
                        lines txt ++
-                       ["````"]
+                       [code_footer]
 
 --        liftIO $ putStrLn new
 
@@ -172,3 +172,6 @@ untabify n (c:cs) | c == '\t' = let t = 8 - n `mod` 8 in take t (cycle " ") ++ u
 
 code_header :: String
 code_header = "````Haskell"
+
+code_footer :: String
+code_footer = "````"
