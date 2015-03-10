@@ -19,6 +19,6 @@ This generates the .md files.
 
 If you want to manually run a test, use
 
-   % ../wiki-suite/dist/build/wiki-suite/wiki-suite Draw_Image
+    % ../wiki-suite/dist/build/wiki-suite/wiki-suite Draw_Image
 
 
