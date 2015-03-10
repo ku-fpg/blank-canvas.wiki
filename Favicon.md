@@ -18,7 +18,7 @@ main = blankCanvas 3000 $ \ context -> do -- start blank canvas on port 3000
                                            , let p = (sum (map fst ss), sum (map snd ss))
                                            ]
                       closePath()
-                      
+             
              translate(height context * 0.07,height context * 0.8)
              scale (height context / 20,-height context / 20)
 
