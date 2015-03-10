@@ -5,3 +5,4 @@
 ##### [[Canvas Examples]]
 ##### [[FAQ]]
 ##### [[Apps and Libs | Blank Canvas Applications and Libraries]]
+##### [[Building Wiki | How to Build the Wiki]]
