@@ -1,6 +1,6 @@
 The wiki builder is also the testing framework.
 
-From blank-canvas:
+From blank-canvas, first build the wiki-suite of tests
 
     % cd wiki-suite
     % make
@@ -10,3 +10,11 @@ Now clone the wiki, in the blank-canvas directory.
   
     % git clone https://github.com/ku-fpg/blank-canvas.wiki.git
     % cd blank-canvas.wiki
+    % make
+    % ./...
+
+If you want to manually run a test, use
+
+   % ../wiki-suite/dist/build/wiki-suite/wiki-suite Draw_Image
+
+
