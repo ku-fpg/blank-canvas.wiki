@@ -1,5 +1,5 @@
 
-[[images/Text_Font_and_Size.png]]
+[[images/Font_Size_and_Style.png]]
 
 ````Haskell
 {-# LANGUAGE OverloadedStrings #-}
