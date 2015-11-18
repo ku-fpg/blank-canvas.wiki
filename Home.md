@@ -33,7 +33,7 @@ For more details about this example, see [[Red Line]].
 
 | Link  | Notes |
 |-------|-------|
-| [[Examples]] | Various complete examples of using blank-canvas |
+| [[Examples|First-Examples]] | Various complete examples of using blank-canvas |
 | [[Installation]] | How to install blank-canvas |
 | [Hackage](https://hackage.haskell.org/package/blank-canvas) | Current release is 0.5 |
 | [[API]] | Discussion of API, compared with the original JavaScript API |
