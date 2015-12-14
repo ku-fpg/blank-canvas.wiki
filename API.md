@@ -211,7 +211,7 @@ Note that **addColorStop** is in the `Canvas` monad, and takes `CanvasGradient` 
 |----------------------|----------------------------|
 | **createImageData**(float sw, float sh) | (Int, Int) -> ImageData |
 | **createImageData**(ImageData imagedata) | *(Not needed; Haskell values are immutable)* |
-| **getImageData**(float sx, float sy, float sw, float sh) | *Use ImageData constructor* |
+| **getImageData**(float sx, float sy, float sw, float sh) | (Float,Float,Float,Float) -> Canvas ImageDate |
 | **putImageData**(ImageData imagedata,float dx, float dy,[Optional] float dirtyX, float dirtyY , float dirtyWidth, float dirtyHeight) | (ImageData, [Float]) -> Canvas () |
 
 Note that **createImageData** does *not* use the `Canvas` monad, because the `ImageData` lives on the Haskell side, and `ImageData` is a transparent datatype.
