@@ -14,6 +14,7 @@ There are a number of applications and libraries that use blank-canvas as their 
 |--------------------|-------------|
 | better-life        | Conway's game of life, based on Hutton's implementation |
 | blank-canvas-mark  | benchmarking blank-canvas |
+| [blank-paint](https://github.com/Luminite2/blank-paint) | Painting App |
 
 (And others not on hackage yet.)
 
