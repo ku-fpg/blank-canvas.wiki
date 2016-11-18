@@ -19,5 +19,14 @@ But it should be possible to translate the ideas. blank-WebGL, anyone?
 
 Using a [Shake](https://hackage.haskell.org/package/shake) script, or course. Even the wiki's on github are version controlled.
 
+### When do I used `beginPath` and `endPath`?
+
+From <http://stackoverflow.com/questions/22432036/do-i-have-to-have-the-content-beginpath-and-content-closepath>
+
+ * `beginPath()` clears the old path so you can define a new one.
+
+ * `closePath()` connects the first point with the last point [...]. 
+
+`closePath()` effects stroke, not fill.
 
 
