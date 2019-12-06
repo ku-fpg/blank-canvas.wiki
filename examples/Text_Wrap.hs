@@ -1,9 +1,10 @@
+{-# LANGUAGE NoImplicitPrelude #-}
 {-# LANGUAGE OverloadedStrings #-}
 module Main where
 
-import           Data.Monoid
 import qualified Data.Text as Text
 import           Graphics.Blank
+import           Prelude.Compat
 
 main :: IO ()
 main = blankCanvas 3000 $ \ context -> do

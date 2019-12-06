@@ -5,12 +5,13 @@ And the retina version:
 <img src="https://github.com/ku-fpg/blank-canvas/wiki/images/Text_Wrap@2x.png" width="598"/>
 
 ````Haskell
+{-# LANGUAGE NoImplicitPrelude #-}
 {-# LANGUAGE OverloadedStrings #-}
 module Main where
 
-import           Data.Monoid
 import qualified Data.Text as Text
 import           Graphics.Blank
+import           Prelude.Compat
 
 main :: IO ()
 main = blankCanvas 3000 $ \ context -> do
