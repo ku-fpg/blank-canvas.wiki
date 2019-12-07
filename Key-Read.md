@@ -1,14 +1,15 @@
 [[images/Key_Read.gif]]
 
 ````Haskell
+{-# LANGUAGE NoImplicitPrelude #-}
 {-# LANGUAGE OverloadedStrings #-}
 module Main where
 
 import           Data.List (nub)
-import           Data.Monoid ((<>))
 import qualified Data.Text as Text
 -- import           Debug.Trace
 import           Graphics.Blank
+import           Prelude.Compat
 
 data State = State
         { keys :: [Int]    -- key *codes* for pressed keys
